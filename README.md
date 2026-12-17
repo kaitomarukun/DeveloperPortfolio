@@ -2,33 +2,15 @@
 
 A static, no-build portfolio for GitHub Pages. All content and styling options live in [config.js](config.js).
 
-## Add a new project
+## Service images
 
-Open `config.js`, copy a block inside `work.projects`, paste it at the top (newest first) and edit it:
-
-```js
-{
-  title: "My New Thing",
-  status: "live",            // live | wip | soon | archived
-  year: "2026",
-  description: "What it does.",
-  tech: ["React", "Vercel"],
-  image: "assets/my-new-thing.png",   // optional; otherwise a cover is generated from `color`
-  color: "#7c5cff",
-  link: "https://my-new-thing.vercel.app",
-  linkLabel: "Visit site",   // optional
-  repo: "https://github.com/you/my-new-thing"  // optional
-}
-```
-
-Put screenshots in an `assets/` folder (16:10 works best).
+Each item in `services.items` takes an optional `image` (e.g. `assets/websites.webp`, 16:10 works best). Leave it empty for a text-only card. The "examples" line under the cards is `services.note`.
 
 ## Customize
 
-- Colors, fonts, cursor, grain: `theme` in `config.js`
-- Headline (wrap words in `*asterisks*` for the gradient), buttons, status pill: `hero`
-- Turn a section off with `enabled: false` (about, services, work, contact)
-- Email / Discord / extra links: `contact` (clicking the email or Discord cards copies them)
+- Colors and fonts: `theme` in `config.js`
+- Headline (wrap words in `*asterisks*` for the gradient) and buttons: `hero`
+- Email / Discord / GitHub: `contact` (clicking the email or Discord cards copies them)
 
 ## Deploy on GitHub Pages
 

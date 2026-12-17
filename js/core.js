@@ -35,7 +35,7 @@
     img.onerror = () => console.info('No profile image at', H.profileImage, '- showing the placeholder smiley.');
     img.src = H.profileImage;
   }
-  const N = fine ? 5500 : 2800, pts = [];
+  const N = fine ? 9000 : 4500, pts = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * golden;
     const x = Math.cos(th) * r, z = Math.sin(th) * r, a = Math.random() * TAU, d = 1.6 + Math.random() * 2.2;
@@ -84,7 +84,7 @@
     if (!visible || document.hidden) { last = t; return; }
     const dt = Math.min(48, t - last) / 16.67; last = t;
     if (reduce) st.asm = 2; else if (root.classList.contains('hero-in')) st.asm = Math.min(2, st.asm + 0.011 * dt);
-    const tiltY = ((m.x / innerWidth) - 0.5) * 0.9, tiltX = -((m.y / innerHeight) - 0.5) * 0.6;
+    const tiltY = fine ? ((m.x / innerWidth) - 0.5) * 0.9 : 0, tiltX = fine ? -((m.y / innerHeight) - 0.5) * 0.6 : 0;
     st.ry += (tiltY - st.ry) * 0.045 * dt;
     st.rx += (tiltX - st.rx) * 0.06 * dt;
     st.zoom = lerp(st.zoom, 1 + st.hover * 0.035, 0.1);
@@ -94,7 +94,7 @@
     g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     const cyw = Math.cos(st.ry), syw = Math.sin(st.ry), cxw = Math.cos(st.rx), sxw = Math.sin(st.rx);
-    const time = t * 0.0014, dotScale = (w > 500 ? 1 : 0.8) * (fine ? 1.5 : 1.8), near = st.mx > -900;
+    const time = t * 0.0014, dotScale = (w > 500 ? 1 : 0.8) * (fine ? 1.3 : 1.6), near = st.mx > -900;
     for (let i = 0; i < N; i++) {
       const p = pts[i], e = ease((st.asm - p.dl) / 1.05);
       const ox = lerp(p.sx, p.x, e), oy = lerp(p.sy, p.y, e), oz = lerp(p.sz, p.z, e);
@@ -105,10 +105,10 @@
       if (d2 < 28900) { const d = Math.sqrt(d2); const f = (1 - d / 170) * (1 - d / 170); sx += (dx / (d || 1)) * f * 46; sy += (dy / (d || 1)) * f * 46; glowUp += f; }
       const depth = (z + 1) / 2;
       // back-facing dots fade hard so they don't ghost through the eyes and mouth of the front face
-      const lum = 0.55 + depth * 0.55 + glowUp * 0.4, a = clamp((0.14 + depth * 0.5 + depth * depth * 0.4) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
+      const lum = 0.65 + depth * 0.6 + glowUp * 0.4, a = clamp((0.2 + depth * 0.55 + depth * depth * 0.4) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
       if (a < 0.04) continue;
       setFill(clamp(p.r * lum + boost, 0, 255) | 0, clamp(p.g * lum + boost, 0, 255) | 0, clamp(p.b * lum + boost, 0, 255) | 0, a);
-      const rr = (0.4 + depth * 0.7 + glowUp * 0.7) * dotScale; ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
+      const rr = (0.45 + depth * 0.75 + glowUp * 0.7) * dotScale; ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
     }
   };
   requestAnimationFrame(frame);

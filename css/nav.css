@@ -4,7 +4,7 @@
 .menu-open .nav { transform: none; }
 .brand { display: flex; align-items: baseline; gap: .75rem; font-weight: 600; letter-spacing: -.02em; font-size: 1.05rem; }
 .brand b { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent3)); margin-right: -.35rem; align-self: center; box-shadow: 0 0 12px var(--accent2); }
-.brand small { font: 400 .68rem var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.brand small { font: 600 .72rem var(--label); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 .links { display: flex; align-items: center; gap: .15rem; }
 .links a { position: relative; padding: .5rem .95rem; font-size: .92rem; color: var(--muted); border-radius: 99px; transition: color .3s, background .3s; }
 .links a:hover { color: var(--fg); }

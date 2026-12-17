@@ -1,7 +1,7 @@
 (() => {
   if (!window.P) return;
-  const { S, root, $, $$, clamp, reduce } = P;
-  const L = S.loader || {}, loaderOn = L.enabled !== false && !reduce;
+  const { root, $, $$, clamp, reduce } = P;
+  const loaderOn = !reduce;
   const finish = () => {
     root.classList.remove('loading'); root.classList.add('ready');
     setTimeout(() => {

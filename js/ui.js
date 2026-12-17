@@ -31,20 +31,6 @@
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   const hero = $('.hero');
   $$('[data-reveal], [data-count]').forEach((el) => { if (!hero.contains(el)) io.observe(el); });
-  if (fine && !reduce) {
-    $$('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`; });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-    $$('.proj-media').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
-        el.style.setProperty('--mx', (-x * 22).toFixed(1) + 'px'); el.style.setProperty('--my', (-y * 22).toFixed(1) + 'px');
-      });
-      el.addEventListener('pointerleave', () => ['--rx', '--ry', '--mx', '--my'].forEach((v) => el.style.removeProperty(v)));
-    });
-  }
   if (fine) addEventListener('pointermove', (e) => {
     const g = e.target.closest && e.target.closest('.glass'); if (!g) return;
     const r = g.getBoundingClientRect();

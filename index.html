@@ -1,66 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name – Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name, software developer.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Portfolio</title>
+<meta name="description" content="Developer portfolio">
+<meta name="theme-color" content="#07080c">
+<script src="js/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-  <header class="hero">
-    <h1>Hi, I'm Your Name</h1>
-    <p>Software developer building things for the web and mobile.</p>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Project One</h3>
-          <p>A short description of what this project does and the tech behind it.</p>
-          <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="card">
-          <h3>Project Two</h3>
-          <p>A short description of what this project does and the tech behind it.</p>
-          <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="card">
-          <h3>Project Three</h3>
-          <p>A short description of what this project does and the tech behind it.</p>
-          <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="about">
-      <h2>About</h2>
-      <p>Write a few sentences about yourself, your experience, and what you enjoy working on.</p>
-      <ul class="skills">
-        <li>JavaScript</li>
-        <li>TypeScript</li>
-        <li>HTML/CSS</li>
-        <li>Git</li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="mailto:you@example.com">Email</a>
-      </p>
-    </section>
-  </main>
-
-  <footer>© <span id="year"></span> Your Name</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="liquid" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="3" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="loader" aria-hidden="true"><div class="loader-top"><span id="loaderMsg">Loading</span><span id="loaderCount">000</span></div><div class="loader-bar"><i id="loaderBar"></i></div></div>
+<div class="bg" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b s1"></i><i class="b s2"></i><i class="b s3"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor glass-lite lens" id="cursor"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav"></header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<main id="app"></main>
+<footer class="footer" id="footer"></footer>
+<aside class="hud" id="hud" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;font-family:sans-serif">This portfolio needs JavaScript enabled.</p></noscript>
+<script src="config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/core.js"></script>
+<script src="js/loader.js"></script>
 </body>
 </html>

@@ -55,5 +55,5 @@ window.SITE = {
     github: "https://github.com/kaitomarukun",
     note: "Want to see my work in detail? Contact me and I'll walk you through it.",
   },
-  footer: { text: "Built by hand with HTML, CSS and JS." }
+  footer: { text: "" }
 };

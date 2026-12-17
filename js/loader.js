@@ -7,7 +7,6 @@
     setTimeout(() => {
       document.body.classList.add('hero-in'); root.classList.add('hero-in');
       $$('.hero [data-reveal]').forEach((el) => el.classList.add('in'));
-      
     }, loaderOn ? 350 : 0);
     if (location.hash && document.querySelector(location.hash)) setTimeout(() => document.querySelector(location.hash).scrollIntoView(), 50);
   };

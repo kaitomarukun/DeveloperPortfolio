@@ -10,12 +10,9 @@
     links.forEach((a) => a.classList.toggle('active', a.dataset.sec === current && !a.classList.contains('btn-nav')));
   }), { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => { const el = document.getElementById(s.id); if (el) secIO.observe(el); });
-
   const nav = $('#nav'), prog = $('#progress');
   const m = P.m = { x: innerWidth / 2, y: innerHeight / 2, cx: innerWidth / 2, cy: innerHeight / 2, seen: false };
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { m.x = e.clientX; m.y = e.clientY; } }, { passive: true });
-
-
   let sp = 0, lastY = 0;
   const tick = () => {
     const max = Math.max(1, root.scrollHeight - innerHeight), y = scrollY;

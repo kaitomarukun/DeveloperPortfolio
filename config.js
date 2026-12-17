@@ -27,6 +27,12 @@ window.SITE = {
       "A second paragraph is optional. Delete it if you do not need it."
     ],
     stats: [{ value: "3+", label: "Years coding" }, { value: "10", label: "Projects shipped" }, { value: "100%", label: "Coffee powered" }],
+    now: {
+      label: "Working on now",
+      items: [
+        { title: "AirNet", subtitle: "for Flight Masters", status: "wip", color: "#2ee6c5", image: "assets/airnet.webp", text: "Describe what AirNet does and what you are building next.", stats: [{ value: "0", label: "Visits" }], link: "", linkLabel: "Visit" }
+      ]
+    },
     skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "Discord.js", "Git"]
   },
   services: {

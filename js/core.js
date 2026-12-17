@@ -3,7 +3,6 @@
   const { H, root, $, lerp, clamp, reduce, fine, m } = P;
   const cv = $('#core'); if (!cv) return;
   const ctx = cv.getContext('2d'), TAU = Math.PI * 2, golden = Math.PI * (3 - Math.sqrt(5));
-
   const G = 512;
   let px = null;
   const sample = (u, v) => {
@@ -36,8 +35,7 @@
     img.onerror = () => console.info('No profile image at', H.profileImage, '- showing the placeholder smiley.');
     img.src = H.profileImage;
   }
-
-  const N = fine ? 14000 : 7000, pts = [];
+  const N = fine ? 5500 : 2800, pts = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * golden;
     const x = Math.cos(th) * r, z = Math.sin(th) * r, a = Math.random() * TAU, d = 1.6 + Math.random() * 2.2;
@@ -63,15 +61,13 @@
     if (!v) { v = `rgba(${(r >> 3) << 3},${(g >> 3) << 3},${(b >> 3) << 3},${((qa >> 1) / 7).toFixed(2)})`; styles.set(key, v); }
     ctx.fillStyle = v;
   };
-
   let w = 0, h = 0, dpr = 1;
   const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dpr = Math.min(devicePixelRatio || 1, 1.25);
     const r = cv.getBoundingClientRect(); w = r.width; h = r.height;
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   new ResizeObserver(resize).observe(cv); resize();
-
   const wrap = cv.parentElement;
   const st = { ry: 0, rx: 0, vy: 0, vx: 0, mx: -999, my: -999, hover: 0, drag: false, lx: 0, ly: 0, moved: 0, pulse: 9, zoom: 1, asm: 0, burst: 0, lx2: 0, ly2: 0 };
   cv.addEventListener('pointermove', (e) => {
@@ -80,7 +76,6 @@
   });
   cv.addEventListener('pointerenter', () => { st.hover = 1; });
   cv.addEventListener('pointerleave', () => { st.hover = 0; st.mx = st.my = -999; wrap.style.setProperty('--px', 0); wrap.style.setProperty('--py', 0); });
-
   let visible = true; new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
   let last = performance.now();
   const ease = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -93,23 +88,21 @@
     st.ry += (tiltY - st.ry) * 0.045 * dt;
     st.rx += (tiltX - st.rx) * 0.06 * dt;
     st.zoom = lerp(st.zoom, 1 + st.hover * 0.035, 0.1);
-
     ctx.clearRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.4 * st.zoom;
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.4);
     g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
     const cyw = Math.cos(st.ry), syw = Math.sin(st.ry), cxw = Math.cos(st.rx), sxw = Math.sin(st.rx);
-    const time = t * 0.0014, dotScale = w > 500 ? 1 : 0.8;
+    const time = t * 0.0014, dotScale = (w > 500 ? 1 : 0.8) * (fine ? 1.5 : 1.8), near = st.mx > -900;
     for (let i = 0; i < N; i++) {
       const p = pts[i], e = ease((st.asm - p.dl) / 1.05);
       const ox = lerp(p.sx, p.x, e), oy = lerp(p.sy, p.y, e), oz = lerp(p.sz, p.z, e);
       const x = ox * cyw + oz * syw; let z = -ox * syw + oz * cyw; const y = oy * cxw - z * sxw; z = oy * sxw + z * cxw;
       const k = 1 + Math.sin(time + p.ph) * 0.012, persp = 1.8 / (1.8 - z * 0.5);
       let sx = cx + x * R * k * persp, sy = cy + y * R * k * persp, glowUp = 0;
-      const dx = sx - st.mx, dy = sy - st.my, d = Math.hypot(dx, dy);
-      if (d < 170) { const f = Math.pow(1 - d / 170, 2); sx += (dx / (d || 1)) * f * 46; sy += (dy / (d || 1)) * f * 46; glowUp += f; }
+      const dx = sx - st.mx, dy = sy - st.my, d2 = near ? dx * dx + dy * dy : 1e9;
+      if (d2 < 28900) { const d = Math.sqrt(d2); const f = (1 - d / 170) * (1 - d / 170); sx += (dx / (d || 1)) * f * 46; sy += (dy / (d || 1)) * f * 46; glowUp += f; }
       const depth = (z + 1) / 2;
       // back-facing dots fade hard so they don't ghost through the eyes and mouth of the front face
       const lum = 0.55 + depth * 0.55 + glowUp * 0.4, a = clamp((0.14 + depth * 0.5 + depth * depth * 0.4) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;

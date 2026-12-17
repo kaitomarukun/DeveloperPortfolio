@@ -39,7 +39,7 @@
       const link = n.link ? `<a class="btn sm" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.linkLabel || 'Visit')} <span class="arr">↗</span></a>` : '';
       return `<article class="now-item">${media}<div class="now-body"><h3>${esc(n.title)}${n.subtitle ? ` <small>${esc(n.subtitle)}</small>` : ''}</h3>${n.text ? `<p>${esc(n.text)}</p>` : ''}${stats}${link}</div></article>`;
     };
-    const now = N && (N.items || []).length ? `<div class="now glass" data-reveal style="--d:3"><p class="now-label"><i></i>${esc(N.label || 'Working on now')}</p>${N.items.map(nowItem).join('')}</div>` : '';
+    const now = N && (N.items || []).length ? `<div class="now glass" data-reveal style="--d:3"><p class="now-label">${esc(N.label || 'Current focus')}</p>${N.items.map(nowItem).join('')}</div>` : '';
     html += `<section class="sec" id="about"><div class="wrap about-grid"><div class="about-side">${head(A.title)}${(A.stats || []).length ? `<div class="stats glass" data-reveal style="--d:2">${A.stats.map((s) => `<div class="stat"><b data-count="${esc(s.value)}">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}${now}</div>
 <div class="story">${(A.paragraphs || []).map((p) => `<p class="glass focus">${esc(p)}</p>`).join('')}${(A.skills || []).length ? `<div class="skills-card glass focus"><p class="skills-label">Tech &amp; tools</p><ul class="chips">${A.skills.map((s) => `<li class="chip">${esc(s)}</li>`).join('')}</ul></div>` : ''}</div></div></section>`;
   }

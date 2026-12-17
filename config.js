@@ -22,12 +22,12 @@ window.SITE = {
     enabled: true,
     title: "A bit about me",
     paragraphs: [
-      "Write a few sentences about yourself here. What you build, what you enjoy, what you are learning right now.",
-      "A second paragraph is optional. Delete it if you do not need it."
+      "I'm drawn to the space between design and development, where an idea slowly becomes something real. I enjoy creating interfaces, experimenting with interactions and animations, and building things for the web that feel just as good to use as they do to look at.",
+      "Lately, I've been pushing myself to build more ambitious projects, learning new technologies, and paying attention to the little details that make a difference"
     ],
     stats: [{ value: "3+", label: "Years coding" }, { value: "10", label: "Projects shipped" }, { value: "100%", label: "Coffee powered" }],
     now: {
-      label: "Working on now",
+      label: "Contributing right now",
       items: [
         { title: "AirNet", subtitle: "for Flight Masters", status: "wip", color: "#2ee6c5", image: "assets/airnet.webp", text: "Describe what AirNet does and what you are building next.", stats: [{ value: "0", label: "Visits" }], link: "", linkLabel: "Visit" }
       ]

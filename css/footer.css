@@ -2,14 +2,9 @@
 .footer .fl { display: flex; gap: 1.2rem; }
 .footer a:hover, .footer button:hover { color: var(--fg); }
 .footer button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
-.hud { position: fixed; left: var(--pad); bottom: 1.2rem; z-index: 70; display: flex; gap: 1.6rem; padding: .6rem 1.2rem; border-radius: 99px; font: 400 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); opacity: 0; transform: translateY(10px); transition: .8s var(--ease) .6s; pointer-events: none; }
-.hud.on { opacity: 1; transform: none; }
-.hud div { display: flex; flex-direction: column; gap: .05rem; }
-.hud b { font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; min-width: 4ch; }
-@media (max-width: 760px) { .hud { display: none; } }
 .toast { position: fixed; left: 50%; bottom: 2rem; z-index: 120; padding: .8rem 1.4rem; border-radius: 99px; color: var(--fg); font-size: .9rem; font-weight: 500; transform: translate(-50%, 200%); transition: transform .6s var(--ease); }
 .toast.show { transform: translate(-50%, 0); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .glass-lite, .nav::before, .btn, .pill, .chip, .hud, .toast, .burger, .rail, .cursor { background: rgb(26 28 48 / .85); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .glass-lite, .nav::before, .btn, .pill, .chip, .toast, .burger { background: rgb(26 28 48 / .85); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }

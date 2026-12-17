@@ -18,16 +18,13 @@
 <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="liquid" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="3" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div id="loader" aria-hidden="true"><div class="loader-top"><span id="loaderMsg">Loading</span><span id="loaderCount">000</span></div><div class="loader-bar"><i id="loaderBar"></i></div></div>
+<div id="loader" aria-hidden="true"><canvas id="loaderPaint"></canvas></div>
 <div class="bg" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b s1"></i><i class="b s2"></i><i class="b s3"></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="cursor glass-lite lens" id="cursor"><span id="cursorLabel"></span></div>
 <header class="nav" id="nav"></header>
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
 <main id="app"></main>
 <footer class="footer" id="footer"></footer>
-<aside class="hud" id="hud" aria-hidden="true"></aside>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;font-family:sans-serif">This portfolio needs JavaScript enabled.</p></noscript>
 <script src="config.js"></script>

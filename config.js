@@ -1,28 +1,30 @@
 window.SITE = {
-  name: "Your Name",
-  brand: "yourname",
-  tagline: "developer & builder",
-  title: "Your Name — Developer Portfolio",
+  name: "kaitomarukun",
+  brand: "kaitomarukun",
+  tagline: "UX Designer & Front-end Developer",
+  title: "kaitomarukun — Developer Portfolio",
   description: "Portfolio of Your Name: websites, bots and other things I build.",
   favicon: "◆",
   timezone: "",
-  locationLabel: "Earth",
   theme: {
     bg: "#07080c", fg: "#eceef5", accent: "#7c5cff", accent2: "#2ee6c5", accent3: "#ff6b9a",
     fontDisplay: "'Space Grotesk', system-ui, sans-serif",
     fontMono: "'JetBrains Mono', ui-monospace, monospace",
-    googleFontsUrl: "",
-    cursorRing: true
+    googleFontsUrl: ""
   },
   loader: { enabled: true, messages: ["Booting up", "Loading assets", "Warming the core", "Ready"] },
   hero: {
     status: "Available for new projects",
-    headline: "Hi, I'm Your Name. I *build things* for the web.",
+    headline: "Hi, I'm kaitomarukun. I *build things* for the web.",
     sub: "Front-end focused developer who also does full-stack, custom bots and the occasional experiment.",
     primaryCta: { label: "See my work", href: "#work" },
     secondaryCta: { label: "Say hello", href: "#contact" },
-    coreHint: "Hover · drag · click",
-    profileImage: "assets/profile.jpg"
+    profileImage: "assets/verity.webp",
+    // Orbit logos: drop assets/<skill>.webp (lowercase, symbols -> "-"), e.g. assets/html.webp, assets/node-js.webp,
+    // assets/discord-js.webp. Missing files fall back to the built-in icon. Override per skill with logos.
+    logoDir: "assets/",
+    logoExt: "webp",
+    logos: {}   // e.g. { "React": "assets/my-react.png" }
   },
   about: {
     enabled: true,

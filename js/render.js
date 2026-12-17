@@ -14,7 +14,6 @@
   const navLinks = sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.label)}</a>`).join('');
   const hasContact = sections.some((s) => s.id === 'contact');
   $('#nav').innerHTML = `<a class="brand" href="#top"><b></b><span>${esc(S.brand || S.name)}</span>${S.tagline ? `<small>${esc(S.tagline)}</small>` : ''}</a><button class="burger glass-lite" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav class="links">${navLinks}${hasContact ? '<a class="btn-nav" href="#contact" data-sec="contact">Contact</a>' : ''}</nav>`;
-  $('#rail').innerHTML = sections.map((s) => `<a href="#${s.id}" data-sec="${s.id}" aria-label="${esc(s.label)}"><span>${esc(s.label)}</span></a>`).join('');
 
   const headline = (() => {
     let hl = false;
@@ -28,14 +27,12 @@
     }).join(' ');
   })();
   const cta = (c, cls) => (c && c.label ? `<a class="btn ${cls} magnetic" href="${esc(c.href)}">${esc(c.label)} <span class="arr">→</span></a>` : '');
-  const orbitItems = ((S.about && S.about.skills) || []).slice(0, 7);
 
   let html = `<section class="hero" id="top"><div class="stage">
-<h1 class="hero-title" aria-label="${esc(String(H.headline || '').replace(/\*/g, ''))}">${headline}</h1>
-<div class="core-wrap glass lens" data-reveal style="--d:3"><canvas id="core" role="img" aria-label="Interactive sphere of particles forming a profile picture"></canvas>${H.coreHint ? `<div class="core-hint">${esc(H.coreHint)}</div>` : ''}</div>
-<div class="orbit" aria-hidden="true">${orbitItems.map((t, i) => `<span style="--a:${Math.round((360 / orbitItems.length) * i)}deg"><b class="glass-lite">${esc(t)}</b></span>`).join('')}</div>
-<div class="hero-dock glass" data-reveal style="--d:5">${H.status ? `<span class="pill"><i></i>${esc(H.status)}</span>` : ''}${H.sub ? `<p class="sub">${esc(H.sub)}</p>` : ''}<div class="cta">${cta(H.primaryCta, 'primary')}${cta(H.secondaryCta, '')}</div></div>
-<div class="scroll-cue" data-reveal style="--d:8"><span>Scroll to dive in</span><i></i></div>
+<div class="hero-copy"><h1 class="hero-title" aria-label="${esc(String(H.headline || '').replace(/\*/g, ''))}">${headline}</h1>
+<div class="hero-dock glass" data-reveal style="--d:5">${H.sub ? `<p class="sub">${esc(H.sub)}</p>` : ''}<div class="cta">${cta(H.primaryCta, 'primary')}${cta(H.secondaryCta, '')}</div></div>
+</div>
+<div class="core-wrap glass lens" data-reveal style="--d:3"><canvas id="core" role="img" aria-label="Interactive sphere of particles forming a smiley face"></canvas></div>
 </div></section>`;
 
   if (on(S.about)) {

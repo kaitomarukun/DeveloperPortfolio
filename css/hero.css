@@ -19,10 +19,9 @@
 .hero-in .wi { transform: none; }
 .wi.hl { background: linear-gradient(100deg, var(--accent2), #fff 55%, var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-dock .sub { margin: 0; font-size: clamp(.98rem, 1.3vw, 1.08rem); line-height: 1.55; color: var(--fg); opacity: .85; }
-.cta { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .7rem; }
 .cta .btn { justify-content: center; padding: 1rem 1.2rem; white-space: nowrap; }
 .cta .btn.primary { box-shadow: 0 8px 28px rgb(0 0 0 / .25), inset 0 1px 0 #fff; }
-@media (max-width: 420px) { .cta { grid-template-columns: 1fr; } }
 .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.6rem; border-radius: 99px; font-weight: 500; font-size: .98rem; color: var(--fg); cursor: pointer; font-family: inherit; transition: transform .25s var(--ease), scale .45s var(--pop), box-shadow .3s, opacity .3s, filter .3s; }
 .btn:hover { scale: 1.08; box-shadow: var(--glass-edge), 0 14px 32px -10px rgb(0 0 0 / .6); }
 .btn:active { scale: .96; }
@@ -43,16 +42,21 @@
 .sda .hero-copy > * { animation: hero-text-out linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
 .sda .core-wrap { animation: dive linear both; animation-timeline: scroll(root); animation-range: 0 120vh; }
 /* desktop: copy + sphere are one centered group with a constant gap */
-@media (min-width: 901px) {
+@media (min-width: 1101px) {
   .stage { display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 5vw, 6rem); padding-inline: var(--pad); }
   .hero-copy { position: relative; left: auto; top: auto; translate: none; flex: 1 1 0; max-width: 52rem; width: auto; min-width: 0; }
   .hero-dock { max-width: 34rem; }
   .core-wrap { position: relative; left: auto; top: auto; flex: none; }
 }
-@media (max-width: 900px) {
-  .stage { --sz: min(76vw, 34vh); }
-  .core-wrap { left: calc(50% - var(--sz) / 2); top: calc(50% - var(--sz) / 2); }
-  .hero-copy { left: var(--pad); top: 50%; bottom: auto; translate: 0 -50%; width: calc(100% - var(--pad) * 2); }
-  .hero-title { font-size: min(clamp(2.2rem, min(11vw, 8vh), 4.5rem), 11.5cqi); }
-  .hero-dock { padding: 1.1rem; }
+@media (max-width: 1100px) {
+  .stage { --sz: min(62vw, 30svh, 420px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.9rem, 2.4svh, 1.6rem); padding: 5.2rem var(--pad) 1.5rem; }
+  .core-wrap { position: relative; left: auto; top: auto; order: -1; flex: none; }
+  .hero-copy { position: relative; left: auto; top: auto; translate: none; width: min(100%, 36rem); flex: none; align-items: stretch; gap: clamp(.8rem, 2svh, 1.2rem); }
+  .hero-title { font-size: min(clamp(1.9rem, min(8vw, 5.4svh), 3.6rem), 11.5cqi); align-self: flex-start; }
+  .hero-dock { padding: 1.1rem; gap: 1rem; max-width: none; }
+  .hero-dock .sub { font-size: .98rem; line-height: 1.5; }
+  .cta .btn { padding: .85rem 1rem; }
+}
+@media (max-width: 1100px) and (max-height: 640px) {
+  .stage { --sz: min(40vw, 26svh); }
 }

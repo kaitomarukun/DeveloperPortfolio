@@ -1,7 +1,23 @@
 window.SITE = {
   name: "kaitomarukun",
   brand: "kaitomarukun",
-  tagline: "UX Designer & Front-end Developer",
+  skills: {
+    color: "ffffff",
+    items: [
+      { name: "HTML5", icon: "html5" },
+      { name: "CSS", icon: "css" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "React", icon: "react" },
+      { name: "Node.js", icon: "nodedotjs" },
+      { name: "Vite", icon: "vite" },
+      { name: "Figma", icon: "figma" },
+      { name: "Roblox", icon: "roblox" },
+      { name: "Blender", icon: "blender" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" }
+    ]
+  },
   title: "kaitomarukun — Developer Portfolio",
   description: "Portfolio of Your Name: websites, bots and other things I build.",
   favicon: "",
@@ -13,7 +29,7 @@ window.SITE = {
   hero: {
     headline: "Hi, I'm *@kaitomarukun.* I build stuff for the web.",
     sub: "Turning late-night ideas into things you can see, use, and experience.",
-    primaryCta: { label: "Take a look", href: "#services" },
+    primaryCta: { label: "Take a look", href: "#about" },
     secondaryCta: { label: "Say hello", href: "#contact" },
     profileImage: "assets/verity.webp"
   },
@@ -31,20 +47,13 @@ window.SITE = {
       ]
     },
   },
-  services: {
-    title: "What I can do for you",
-    note: { text: "These are just previews. Want to see my work in detail? Contact me and I'll walk you through it.", label: "Get in touch", href: "#contact" },
-    items: [
-      { title: "UI/UX (also in roblox)", videos: ["assets/works/hangoutV1.mp4", "assets/works/BasicUI.mp4", "assets/works/CursorLab.mp4"], text: "Fast, responsive sites with clean animations, built from scratch." },
-      { title: "Personal projects", videos: ["assets/works/ParkourRunningGame.mp4", "assets/works/RankingUpMainMenu.mp4", "assets/works/CookingChaosUI.mp4", "assets/works/StarWarsRoleplayUI.mp4", "assets/works/BUILDADRONE.mp4", "assets/works/UmbrellaSimulator.mp4", "assets/works/SquidgameOutfit.mp4", "assets/works/PlaneGearAnimation.mp4", "assets/works/SprintAnimation.mp4", "assets/works/BaconAI.mp4"], text: "Tools, games and experiments I build for fun and for learning." }
-    ]
-  },
   contact: {
     title: "Let's talk",
     text: "Email or Discord is the fastest way to reach me. I usually reply within a day.",
     email: "kaitomarukun@gmail.com",
     discord: "kaitomarukun",
     github: "https://github.com/kaitomarukun",
+    note: "Want to see my work in detail? Contact me and I'll walk you through it.",
   },
   footer: { text: "Built by hand with HTML, CSS and JS." }
 };

@@ -11,7 +11,6 @@ window.SITE = {
     fontMono: "'JetBrains Mono', ui-monospace, monospace",
     googleFontsUrl: ""
   },
-  loader: { enabled: true, messages: ["Booting up", "Loading assets", "Warming the core", "Ready"] },
   hero: {
     headline: "Hi, I'm *@kaitomarukun.* I build stuff for the web.",
     sub: "Turning late-night ideas into things you can see, use, and experience.",

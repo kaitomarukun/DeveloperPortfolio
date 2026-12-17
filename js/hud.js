@@ -6,6 +6,7 @@
   const secIO = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
     current = en.target.id;
+    if (location.hash !== '#' + current) history.replaceState(null, '', '#' + current);
     links.forEach((a) => a.classList.toggle('active', a.dataset.sec === current && !a.classList.contains('btn-nav')));
   }), { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => { const el = document.getElementById(s.id); if (el) secIO.observe(el); });

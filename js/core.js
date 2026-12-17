@@ -45,10 +45,12 @@
   }
   // Sample the image once per dot (sphere positions never change). Dark features are lifted to a dim violet
   // so the eyes and mouth read as shapes against the dark glass instead of vanishing.
+  // Mild contrast + brightness lift so the figure separates from the dark background without changing its hues.
+  const pop = (v, floor) => clamp((v - 128) * 1.15 + 128 + 10, floor, 255);
   function bake() {
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i], c = sample((p.x + 1) / 2, (1 + p.y) / 2); // screen y points down, so +y maps to the lower half of the image
-      p.r = Math.max(c[0], 28); p.g = Math.max(c[1], 22); p.b = Math.max(c[2], 60);
+      p.r = pop(c[0], 28); p.g = pop(c[1], 22); p.b = pop(c[2], 60);
     }
   }
   bake();
@@ -87,7 +89,7 @@
     if (!visible || document.hidden) { last = t; return; }
     const dt = Math.min(48, t - last) / 16.67; last = t;
     if (reduce) st.asm = 2; else if (root.classList.contains('hero-in')) st.asm = Math.min(2, st.asm + 0.011 * dt);
-    const tiltY = ((m.x / innerWidth) - 0.5) * 0.9, tiltX = ((m.y / innerHeight) - 0.5) * 0.6;
+    const tiltY = ((m.x / innerWidth) - 0.5) * 0.9, tiltX = -((m.y / innerHeight) - 0.5) * 0.6;
     st.ry += (tiltY - st.ry) * 0.045 * dt;
     st.rx += (tiltX - st.rx) * 0.06 * dt;
     st.zoom = lerp(st.zoom, 1 + st.hover * 0.035, 0.1);
@@ -110,10 +112,10 @@
       if (d < 170) { const f = Math.pow(1 - d / 170, 2); sx += (dx / (d || 1)) * f * 46; sy += (dy / (d || 1)) * f * 46; glowUp += f; }
       const depth = (z + 1) / 2;
       // back-facing dots fade hard so they don't ghost through the eyes and mouth of the front face
-      const lum = 0.4 + depth * 0.6 + glowUp * 0.4, a = clamp((0.1 + depth * depth * 0.9) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
+      const lum = 0.55 + depth * 0.55 + glowUp * 0.4, a = clamp((0.14 + depth * 0.5 + depth * depth * 0.4) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
       if (a < 0.04) continue;
       setFill(clamp(p.r * lum + boost, 0, 255) | 0, clamp(p.g * lum + boost, 0, 255) | 0, clamp(p.b * lum + boost, 0, 255) | 0, a);
-      const rr = (0.32 + depth * 0.62 + glowUp * 0.7) * dotScale; ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
+      const rr = (0.4 + depth * 0.7 + glowUp * 0.7) * dotScale; ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
     }
   };
   requestAnimationFrame(frame);

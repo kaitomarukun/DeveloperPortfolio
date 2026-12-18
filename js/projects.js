@@ -56,7 +56,7 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
   };
   const tick = () => {
     raf = 0;
-    x += (tx - x) * (reduce ? 1 : 0.11);
+    x += (tx - x) * (reduce ? 1 : 0.14);
     if (Math.abs(tx - x) < 0.3) x = tx; else raf = requestAnimationFrame(tick);
     paint();
   };
@@ -65,12 +65,23 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
   const snap = () => goTo(Math.round(tx / W));
   const nudge = (dx) => { tx = Math.min(maxX(), Math.max(0, tx + dx)); go(); clearTimeout(snapT); snapT = setTimeout(snap, 140); };
   const live = () => !lv.hidden;
-  addEventListener('wheel', (e) => { if (!live()) return; e.preventDefault(); nudge((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 32 : 1)); }, { passive: false });
+  // wheel / trackpad: one gesture = one slide. Small deltas used to snap back to the same slide, so a notch did nothing.
+  // After a step, further events (trackpad inertia) are ignored until the wheel has been quiet for a moment.
+  let wAcc = 0, wLock = 0, wQuiet = 0;
+  addEventListener('wheel', (e) => {
+    if (!live()) return;
+    e.preventDefault();
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 32 : 1);
+    clearTimeout(wQuiet); wQuiet = setTimeout(() => { wAcc = 0; wLock = 0; }, 110);
+    if (wLock && Date.now() < wLock) return;
+    wAcc += d;
+    if (Math.abs(wAcc) >= 24) { goTo(Math.round(tx / W) + (wAcc > 0 ? 1 : -1)); wAcc = 0; wLock = Date.now() + 450; }
+  }, { passive: false });
   addEventListener('keydown', (e) => {
     if (!live() || e.target.closest('input,textarea')) return;
     const k = e.key;
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); goTo(active + 1); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); goTo(active - 1); }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); goTo(Math.round(tx / W) + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); goTo(Math.round(tx / W) - 1); }
   });
   // drag with mouse / pen, swipe with touch; a drag never counts as a click on the title
   lv.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.hs-ui')) return; drag = { x: e.clientX, tx, id: e.pointerId }; moved = 0; });
@@ -85,15 +96,15 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
     const dx = e.clientX - drag.x, from = Math.round(drag.tx / W);
     drag = null; lv.classList.remove('drag');
     // a short flick moves one slide, a long drag lands on whichever slide is nearest
-    goTo(Math.abs(dx) > 40 && Math.abs(dx) < W * .3 ? from + (dx < 0 ? 1 : -1) : Math.round(tx / W));
+    goTo(Math.abs(dx) > 25 && Math.abs(dx) < W * .4 ? from + (dx < 0 ? 1 : -1) : Math.round(tx / W));
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   lv.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   lv.addEventListener('dragstart', (e) => e.preventDefault());
   // tabbing to a title must not scroll the clipped stage natively: move the track instead
   lv.addEventListener('focusin', (e) => { lv.scrollLeft = 0; const sl = e.target.closest('.hs'); if (sl) goTo(+sl.dataset.i); });
-  if ($('#hsPrev')) $('#hsPrev').onclick = () => goTo(active - 1);
-  if ($('#hsNext')) $('#hsNext').onclick = () => goTo(active + 1);
+  if ($('#hsPrev')) $('#hsPrev').onclick = () => goTo(Math.round(tx / W) - 1);
+  if ($('#hsNext')) $('#hsNext').onclick = () => goTo(Math.round(tx / W) + 1);
   addEventListener('resize', () => { W = innerWidth; x = tx = Math.max(0, active) * W; paint(); });
   paint();
 

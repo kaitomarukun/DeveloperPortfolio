@@ -4,7 +4,7 @@
 .footer button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 .toast { position: fixed; left: 50%; bottom: 2rem; z-index: 120; padding: .8rem 1.4rem; border-radius: 99px; color: var(--fg); font-size: .9rem; font-weight: 500; transform: translate(-50%, 200%); transition: transform .6s var(--ease); }
 .toast.show { transform: translate(-50%, 0); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .glass-lite, .hero-title, .core-wrap, .nav::before, .btn, .pill, .toast, .burger { background: rgb(26 28 48 / .85); } }
+@supports not ((backdrop-filter: saturate(1)) or (-webkit-backdrop-filter: saturate(1))) { .glass, .glass-lite, .hero-title, .core-wrap, .nav::before, .btn, .pill, .toast, .burger { background: rgb(26 28 48 / .85); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }

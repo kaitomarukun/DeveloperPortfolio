@@ -4,18 +4,18 @@ window.SITE = {
   skills: {
     color: "ffffff",
     items: [
-      { name: "HTML5", icon: "html5" },
-      { name: "CSS", icon: "css" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "React", icon: "react" },
-      { name: "Node.js", icon: "nodedotjs" },
-      { name: "Vite", icon: "vite" },
-      { name: "Figma", icon: "figma" },
-      { name: "Roblox", icon: "roblox" },
-      { name: "Blender", icon: "blender" },
-      { name: "Git", icon: "git" },
-      { name: "GitHub", icon: "github" }
+      { name: "HTML5", icon: "html5", color: "E34F26" },
+      { name: "CSS", icon: "css3", color: "1572B6" },
+      { name: "JavaScript", icon: "javascript", color: "F7DF1E" },
+      { name: "TypeScript", icon: "typescript", color: "3178C6" },
+      { name: "React", icon: "react", color: "61DAFB" },
+      { name: "Node.js", icon: "nodedotjs", color: "5FA04E" },
+      { name: "Vite", icon: "vite", color: "646CFF" },
+      { name: "Figma", icon: "figma", color: "F24E1E" },
+      { name: "Roblox", icon: "roblox", color: "E2231A" },
+      { name: "Blender", icon: "blender", color: "E87D0D" },
+      { name: "Git", icon: "git", color: "F05032" },
+      { name: "GitHub", icon: "github", color: "FFFFFF" }
     ]
   },
   title: "kaitomarukun — Developer Portfolio",

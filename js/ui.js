@@ -32,7 +32,7 @@
   const hero = $('.hero');
   $$('[data-reveal], [data-count]').forEach((el) => { if (!hero.contains(el)) io.observe(el); });
   if (fine) addEventListener('pointermove', (e) => {
-    const g = e.target.closest && e.target.closest('.glass'); if (!g) return;
+    const g = e.target.closest && e.target.closest('.glass'); if (!g || g.classList.contains('core-wrap')) return;
     const r = g.getBoundingClientRect();
     g.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
     g.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');

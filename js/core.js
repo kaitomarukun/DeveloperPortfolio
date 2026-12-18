@@ -35,7 +35,7 @@
     img.onerror = () => console.info('No profile image at', H.profileImage, '- showing the placeholder smiley.');
     img.src = H.profileImage;
   }
-  const N = fine ? 9000 : 4500, pts = [];
+  const N = fine ? 7500 : 6000, pts = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * golden;
     const x = Math.cos(th) * r, z = Math.sin(th) * r, a = Math.random() * TAU, d = 1.6 + Math.random() * 2.2;
@@ -61,21 +61,26 @@
     if (!v) { v = `rgba(${(r >> 3) << 3},${(g >> 3) << 3},${(b >> 3) << 3},${((qa >> 1) / 7).toFixed(2)})`; styles.set(key, v); }
     ctx.fillStyle = v;
   };
-  let w = 0, h = 0, dpr = 1;
+  // Everything is drawn in whole device pixels: the backing store matches the screen (up to 3x) and every dot is
+  // one fixed-size square snapped to the pixel grid, so dots never shimmer between sizes. Depth only changes
+  // brightness/opacity. The dot size follows the dot spacing, so it scales with the sphere, not with the window.
+  let w = 0, h = 0, dpr = 1, dot = 2;
   const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.25);
-    const r = cv.getBoundingClientRect(); w = r.width; h = r.height;
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const r = cv.offsetWidth ? { width: cv.offsetWidth, height: cv.offsetHeight } : cv.getBoundingClientRect();
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const Rd = Math.min(cv.width, cv.height) * 0.4; // sphere radius in device px
+    dot = Math.max(2, Math.round(Rd * Math.sqrt(4 * Math.PI / N) * 0.36));
   };
   new ResizeObserver(resize).observe(cv); resize();
   const wrap = cv.parentElement;
   const st = { ry: 0, rx: 0, vy: 0, vx: 0, mx: -999, my: -999, hover: 0, drag: false, lx: 0, ly: 0, moved: 0, pulse: 9, zoom: 1, asm: 0, burst: 0, lx2: 0, ly2: 0 };
   cv.addEventListener('pointermove', (e) => {
     const r = cv.getBoundingClientRect(); st.mx = e.clientX - r.left; st.my = e.clientY - r.top;
-    wrap.style.setProperty('--px', ((st.mx / r.width - .5) * 2).toFixed(2)); wrap.style.setProperty('--py', ((st.my / r.height - .5) * 2).toFixed(2));
   });
   cv.addEventListener('pointerenter', () => { st.hover = 1; });
-  cv.addEventListener('pointerleave', () => { st.hover = 0; st.mx = st.my = -999; wrap.style.setProperty('--px', 0); wrap.style.setProperty('--py', 0); });
+  cv.addEventListener('pointerleave', () => { st.hover = 0; st.mx = st.my = -999; });
   let visible = true; new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
   let last = performance.now();
   const ease = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -88,13 +93,15 @@
     st.ry += (tiltY - st.ry) * 0.045 * dt;
     st.rx += (tiltX - st.rx) * 0.06 * dt;
     st.zoom = lerp(st.zoom, 1 + st.hover * 0.035, 0.1);
-    ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.4 * st.zoom;
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.4);
+    const g = ctx.createRadialGradient(cx * dpr, cy * dpr, 0, cx * dpr, cy * dpr, R * dpr * 1.4);
     g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height); curKey = -1;
+    const half = dot / 2;
     const cyw = Math.cos(st.ry), syw = Math.sin(st.ry), cxw = Math.cos(st.rx), sxw = Math.sin(st.rx);
-    const time = t * 0.0014, dotScale = (w > 500 ? 1 : 0.8) * (fine ? 1.3 : 1.6), near = st.mx > -900;
+    const time = t * 0.0014, near = st.mx > -900;
     for (let i = 0; i < N; i++) {
       const p = pts[i], e = ease((st.asm - p.dl) / 1.05);
       const ox = lerp(p.sx, p.x, e), oy = lerp(p.sy, p.y, e), oz = lerp(p.sz, p.z, e);
@@ -105,10 +112,10 @@
       if (d2 < 28900) { const d = Math.sqrt(d2); const f = (1 - d / 170) * (1 - d / 170); sx += (dx / (d || 1)) * f * 46; sy += (dy / (d || 1)) * f * 46; glowUp += f; }
       const depth = (z + 1) / 2;
       // back-facing dots fade hard so they don't ghost through the eyes and mouth of the front face
-      const lum = 0.65 + depth * 0.6 + glowUp * 0.4, a = clamp((0.2 + depth * 0.55 + depth * depth * 0.4) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
+      const lum = 0.7 + depth * 0.6 + glowUp * 0.4, a = clamp((0.1 + depth * 0.6 + depth * depth * 0.5) * clamp(e * 1.4, 0, 1), 0, 1), boost = glowUp * 60;
       if (a < 0.04) continue;
       setFill(clamp(p.r * lum + boost, 0, 255) | 0, clamp(p.g * lum + boost, 0, 255) | 0, clamp(p.b * lum + boost, 0, 255) | 0, a);
-      const rr = (0.45 + depth * 0.75 + glowUp * 0.7) * dotScale; ctx.fillRect(sx - rr, sy - rr, rr * 2, rr * 2);
+      ctx.fillRect(Math.round(sx * dpr - half), Math.round(sy * dpr - half), dot, dot);
     }
   };
   requestAnimationFrame(frame);

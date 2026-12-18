@@ -47,8 +47,13 @@ window.SITE = {
     title: "Projects",
     intro: "Pick a project to see what it is, what it does, and how it's going.",
     // Add more entries here: they show up in the selector automatically.
+    // Optional per-project styling:
+    //   titleColor: solid title colour (omit for the animated gradient)
+    //   categoryColor / categoryFont: colour and CSS font-family of the category text
+    //   categoryFontUrl: stylesheet URL to load that font (e.g. a Google Fonts link)
+    //   image: image or video (.mp4/.webm) used as the full-screen background of the slide
     items: [
-      { id: "airnet", title: "AirNet", category: "Live aviation tracker", color: "#2ee6c5", image: "assets/fm.webp", summary: "A live tracker designated for Flight Master.", text: "AirNet is Flight Master's aviation tracking platform, featuring real-time aircraft monitoring, interactive radar, ATC tools, and custom aviation charts.", stats: [{ value: "75.3M+", label: "Visits" }], link: "", linkLabel: "Check it out" }
+      { id: "planegearanimation", title: "Gear Animation", titleColor: "#ffffff", category: "Roblox Modelling and Animation", categoryColor: "#2ee6c5", categoryFont: "'Sora', sans-serif", color: "#2ee6c5", image: "assets/PlaneGearAnimation.mp4", summary: "A live tracker designated for Flight Master.", text: "AirNet is Flight Master's aviation tracking platform, featuring real-time aircraft monitoring, interactive radar, ATC tools, and custom aviation charts.", stats: [{ value: "75.3M+", label: "Visits" }], link: "", linkLabel: "Check it out" }
     ]
   },
   about: {

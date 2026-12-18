@@ -23,17 +23,16 @@ html.hsm, html.hsm body { overflow: hidden; height: 100%; overscroll-behavior: n
 .hs.on .hs-t { background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; }
 a.hs-t:hover, a.hs-t:focus-visible { scale: 1.04; outline: none; }
 .hs-end .hs-t { color: var(--muted); font-size: clamp(2.4rem, 9vw, 8rem); cursor: default; -webkit-text-fill-color: currentColor; background: none; animation: none; }
-.hs-c { margin: 0; color: var(--c, var(--muted)); font: 500 .9rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.hs-c { margin: 0; color: var(--cc, var(--c, var(--muted))); font: 500 .9rem var(--mono); letter-spacing: .1em; text-transform: uppercase; font-family: var(--cf, var(--mono)); }
+/* titleColor in config: solid colour instead of the animated gradient */
+.hs[style*="--tc"] .hs-t, .pd[style*="--tc"] .pd-t { background: none; animation: none; -webkit-text-fill-color: currentColor; color: var(--tc); }
 .hs-end .hs-c { color: var(--muted); }
-/* floating covers either side of the title; they drift at a different speed from the text, which gives the depth */
-.hs-m { position: absolute; z-index: 1; pointer-events: none; border-radius: 26px; overflow: hidden; border: 1px solid rgb(255 255 255 / .2); box-shadow: 0 30px 60px -24px rgb(0 0 0 / .7), inset 0 1px 1px rgb(255 255 255 / .35); opacity: calc(1 - var(--a) * .8); }
-.hs-mm { position: absolute; inset: 0; }
-.hs-mm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hs-mm .cover span { font-size: clamp(3rem, 8vw, 7rem); }
-.hs-m1 { left: clamp(1.2rem, 7vw, 9rem); top: 17%; width: clamp(9rem, 24vw, 26rem); aspect-ratio: 4 / 5; rotate: -5deg; translate: calc(var(--o) * -42vw) calc(var(--o) * 3vh); transform: skewX(calc(var(--v) * -26deg)) rotateY(calc(var(--v) * 38deg)) scale(calc(1 + var(--av) * .35), calc(1 - var(--av) * .15)); filter: blur(calc(var(--av) * 3px)); }
-.hs-m2 { right: clamp(1.2rem, 7vw, 9rem); bottom: 15%; width: clamp(8rem, 20vw, 22rem); aspect-ratio: 1; rotate: 6deg; translate: calc(var(--o) * -64vw) calc(var(--o) * -3vh); transform: skewX(calc(var(--v) * -42deg)) rotateY(calc(var(--v) * -46deg)) scale(calc(1 + var(--av) * .5), calc(1 - var(--av) * .22)); filter: blur(calc(var(--av) * 4px)); }
-.hs-m2 img { object-position: 20% 50%; }
-.hs-m1 img { object-position: 80% 50%; }
+/* full-screen background image / video for a slide (config: projects.items[].image), dimmed so the title stays readable */
+.hs-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #000; }
+.hs-bg img, .hs-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hs-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .35), rgb(0 0 0 / .5)); }
+.cover span { font-size: clamp(3rem, 8vw, 7rem); }
+.pd-media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* controls */
 .hs-ui { position: fixed; z-index: 70; left: 50%; bottom: clamp(1.1rem, 3.5svh, 2.2rem); translate: -50% 0; display: flex; align-items: center; gap: 1rem; padding: .5rem; cursor: default; }
 .hs-ar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); color: var(--fg); font: inherit; font-size: 1.05rem; cursor: pointer; transition: background .3s, scale .4s var(--pop); }
@@ -50,7 +49,7 @@ a.hs-t:hover, a.hs-t:focus-visible { scale: 1.04; outline: none; }
 .pd-h { display: grid; gap: .5rem; margin-bottom: clamp(1.4rem, 4vw, 2.4rem); }
 .pd-h .pn { padding: 0; }
 .pd-t { margin: 0; font-size: clamp(3rem, 10vw, 8rem); font-weight: 600; letter-spacing: -.06em; line-height: .95; background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; padding-bottom: .08em; }
-.pd-c { margin: 0; color: var(--muted); font: 400 .95rem var(--mono); letter-spacing: .04em; }
+.pd-c { margin: 0; color: var(--cc, var(--muted)); font: 400 .95rem var(--mono); font-family: var(--cf, var(--mono)); letter-spacing: .04em; }
 .pd-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .pd-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; --r: 32px; }
 .pd-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

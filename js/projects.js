@@ -7,21 +7,25 @@
   P.renderNav([{ href: './', label: 'Home' }, { href: './#about', label: 'About' }, { href: 'projects', label: 'Projects', current: true }], { href: './#contact', label: 'Contact' });
   const id = (p, i) => p.id || 'p' + (i + 1), n2 = (i) => String(i + 1).padStart(2, '0');
   const col = (p) => esc(p.color || T.accent || '#7c5cff');
-  const media = (p, cls) => `<div class="${cls}"><div class="cover" style="--c:${col(p)}"><span>${esc(p.title.charAt(0))}</span></div>${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`;
+  const isVid = (u) => /\.(mp4|webm|ogv|mov)(\?|#|$)/i.test(u || '');
+  const pic = (u, lazy) => isVid(u) ? `<video src="${esc(u)}" autoplay muted loop playsinline preload="auto" onerror="this.remove()"></video>` : `<img src="${esc(u)}" alt=""${lazy ? ' loading="lazy"' : ''} onerror="this.remove()">`;
+  const media = (p, cls) => `<div class="${cls}"><div class="cover" style="--c:${col(p)}"><span>${esc(p.title.charAt(0))}</span></div>${p.image ? pic(p.image, true) : ''}</div>`;
+  // per-project text styling from config: titleColor (solid colour, replaces the gradient), categoryColor, categoryFont (+ optional categoryFontUrl stylesheet)
+  const sty = (p) => `--c:${col(p)}` + (p.titleColor ? `;--tc:${esc(p.titleColor)}` : '') + (p.categoryColor ? `;--cc:${esc(p.categoryColor)}` : '') + (p.categoryFont ? `;--cf:${esc(p.categoryFont)}` : '');
+  items.forEach((p) => { if (p.categoryFontUrl) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = p.categoryFontUrl; document.head.appendChild(l); } });
   const stats = (p) => (p.stats || []).length ? `<div class="now-stats">${p.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : '';
 
   // horizontal gallery: one full-screen slide per project, the title sits in the centre, click it to open the project
   const hasMore = items.length > 0;
-  const slides = items.map((p, i) => `<section class="hs" data-i="${i}" style="--c:${col(p)}">
-<div class="hs-m hs-m1" aria-hidden="true">${media(p, 'hs-mm')}</div>
-<div class="hs-m hs-m2" aria-hidden="true">${media(p, 'hs-mm')}</div>
+  const slides = items.map((p, i) => `<section class="hs" data-i="${i}" style="${sty(p)}">
+${p.image ? `<div class="hs-bg" aria-hidden="true">${pic(p.image)}</div>` : ''}
 <div class="hs-mid"><span class="pn">${n2(i)} / ${n2(items.length - 1)}</span><h2 class="hs-h"><a class="hs-t" href="#${esc(id(p, i))}" draggable="false">${esc(p.title)}</a></h2><p class="hs-c">${esc(p.category || '')}</p></div>
 </section>`).join('') + (hasMore ? `<section class="hs hs-end" data-i="${items.length}"><div class="hs-mid"><h2 class="hs-h"><span class="hs-t">More soon</span></h2><p class="hs-c">New projects land here</p></div></section>` : '');
   const ctl = hasMore ? `<div class="hs-ui"><button type="button" class="hs-ar" id="hsPrev" aria-label="Previous project">←</button><span class="hs-cnt" id="hsCnt">01</span><span class="hs-bar"><i id="hsBar"></i></span><span class="hs-hint">Scroll</span><button type="button" class="hs-ar" id="hsNext" aria-label="Next project">→</button></div>` : '';
 
   const details = items.map((p, i) => {
     const prev = items[(i - 1 + items.length) % items.length], next = items[(i + 1) % items.length], pi = (i - 1 + items.length) % items.length, ni = (i + 1) % items.length;
-    return `<article class="pd" id="d-${esc(id(p, i))}" data-i="${i}" hidden>
+    return `<article class="pd" id="d-${esc(id(p, i))}" data-i="${i}" style="${sty(p)}" hidden>
 <a class="pback" href="#"><span aria-hidden="true">←</span> All projects</a>
 <header class="pd-h"><span class="pn">${n2(i)} / ${n2(items.length - 1)}</span><h1 class="pd-t">${esc(p.title)}</h1><p class="pd-c">${esc(p.category || '')}</p></header>
 <div class="pd-grid">

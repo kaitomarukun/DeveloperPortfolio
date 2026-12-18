@@ -23,22 +23,33 @@ window.SITE = {
   favicon: "",
   theme: {
     bg: "#07080c", fg: "#eceef5", accent: "#7c5cff", accent2: "#2ee6c5", accent3: "#ff6b9a",
+    // Animated gradient for highlighted words (e.g. @kaitomarukun). The first colour is repeated at the end so the sweep loops seamlessly.
+    gradient: ["#FFD23F", "#FFF4B0", "#FFB52E"],
+    gradientMs: 3000,
     fontDisplay: "'Space Grotesk', system-ui, sans-serif",
     fontMono: "'JetBrains Mono', ui-monospace, monospace"
   },
   hero: {
     headline: "Hi, I'm *@kaitomarukun.*",
-    // Rotates automatically under the headline. Wrap words in *stars* to highlight them.
     sub: "Turning late-night ideas into things you can see, use, and experience.",
-    rotateMs: 5000,
+    // Typewriter under the headline: types a role, holds, deletes it, then types the next one.
+    typeMs: 62, deleteMs: 30, holdMs: 2100,
     roles: [
       { line: "I build stuff for the web."},
       { line: "I do product management."},
       { line: "I bridge design, code, and users."},
     ],
-    primaryCta: { label: "Take a look", href: "#about" },
+    primaryCta: { label: "Latest work", href: "projects" },
     secondaryCta: { label: "Say hello", href: "#contact" },
     profileImage: "assets/verity.webp"
+  },
+  projects: {
+    title: "Projects",
+    intro: "Pick a project to see what it is, what it does, and how it's going.",
+    // Add more entries here: they show up in the selector automatically.
+    items: [
+      { id: "airnet", title: "AirNet", category: "Live aviation tracker", color: "#2ee6c5", image: "assets/fm.webp", summary: "A live tracker designated for Flight Master.", text: "AirNet is Flight Master's aviation tracking platform, featuring real-time aircraft monitoring, interactive radar, ATC tools, and custom aviation charts.", stats: [{ value: "75.3M+", label: "Visits" }], link: "", linkLabel: "Check it out" }
+    ]
   },
   about: {
     title: "A bit about me",
@@ -60,7 +71,6 @@ window.SITE = {
     email: "kaitomarukun@gmail.com",
     discord: "kaitomarukun",
     github: "https://github.com/kaitomarukun",
-    note: "Want to see my work in detail? Contact me and I'll walk you through it.",
   },
   footer: { text: "" }
 };

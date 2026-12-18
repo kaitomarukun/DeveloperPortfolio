@@ -20,24 +20,21 @@ img { max-width: 100%; display: block; }
 section[id] { scroll-margin-top: 5rem; }
 .wrap { width: min(var(--wrap), 100% - var(--pad) * 2); margin-inline: auto; }
 .mono { font-family: var(--mono); }
-.grad { background: linear-gradient(100deg, var(--accent2), #fff 50%, var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
-.bg::after { content: ""; position: absolute; inset: 0; background: rgb(4 5 10 / .55); }
-.b { position: absolute; display: block; will-change: transform; }
-.b1, .b2, .b3 { border-radius: 50%; width: 62vmax; height: 62vmax; }
-.b1 { left: -18vmax; top: -22vmax; background: radial-gradient(circle at 35% 35%, var(--accent), transparent 68%); opacity: .6; }
-.b2 { right: -24vmax; top: 8vh; background: radial-gradient(circle at 40% 40%, var(--accent2), transparent 66%); opacity: .42; }
-.b3 { left: 15vw; bottom: -34vmax; background: radial-gradient(circle at 50% 40%, var(--accent3), transparent 66%); opacity: .5; }
-.s1 { width: 74vmax; height: 20vmax; left: -14vw; top: 38vh; border-radius: 7vmax; rotate: -24deg; background: linear-gradient(120deg, var(--accent), var(--accent3)); opacity: .35; }
-.s2 { width: 54vmax; height: 13vmax; right: -16vw; top: 62vh; border-radius: 99px; rotate: 30deg; background: linear-gradient(100deg, var(--accent2), var(--accent)); opacity: .35; }
-.s3 { width: 28vmax; height: 28vmax; left: 52vw; top: 18vh; border-radius: 9vmax; rotate: 18deg; background: linear-gradient(160deg, #ffd27a, var(--accent3)); opacity: .3; }
-.sda .bg { animation: hue linear both; animation-timeline: scroll(root); }
-.sda .b { animation: drift linear both; animation-timeline: scroll(root); }
-.sda .b2 { --dx: -26vw; --dy: 70vh; --rot: -20deg; }
-.sda .b1 { --dx: 34vw; --dy: 120vh; --rot: 30deg; }
-.sda .b3 { --dx: 30vw; --dy: -90vh; --rot: 0deg; }
-.sda .s1 { --dx: 40vw; --dy: -40vh; --rot: 40deg; }
-.sda .s2 { --dx: -48vw; --dy: -70vh; --rot: -30deg; }
-.sda .s3 { --dx: -30vw; --dy: 90vh; --rot: 60deg; }
-@keyframes hue { to { filter: hue-rotate(150deg); } }
+/* animated highlight: gradient sweeps through the text (colours come from theme.gradient in config.js) */
+.grad, .wi.hl { background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; }
+@keyframes gradient-move { to { background-position: 200% center; } }
+/* site background: warm amber + indigo + wine light pools over a faint dot grid, drifting slowly on its own and with the scroll */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(120% 90% at 50% -10%, #0e0b16, var(--bg) 70%); }
+.bg::before { content: ""; position: absolute; inset: 0; opacity: .55; background: radial-gradient(rgb(255 255 255 / .2) 1px, transparent 1.5px) 0 0 / 30px 30px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 5%, transparent 78%); mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 5%, transparent 78%); }
+.bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(2 2 6 / .7)); }
+.b { position: absolute; display: block; width: 58vmax; height: 58vmax; border-radius: 50%; will-change: transform; animation: float var(--fd, 22s) ease-in-out infinite alternate; }
+.b1 { --fd: 19s; left: -16vmax; top: -20vmax; background: radial-gradient(circle at 40% 40%, #ffae2b, transparent 66%); opacity: .34; }
+.b2 { --fd: 26s; right: -22vmax; top: 4vh; background: radial-gradient(circle at 45% 45%, #4a56ff, transparent 66%); opacity: .4; }
+.b3 { --fd: 23s; left: 12vw; bottom: -32vmax; background: radial-gradient(circle at 50% 40%, #c2255c, transparent 66%); opacity: .3; }
+.sda .b { animation: drift linear both, float var(--fd, 22s) ease-in-out infinite alternate; animation-timeline: scroll(root), auto; }
+.sda .b1 { --dx: 36vw; --dy: 110vh; --rot: 30deg; }
+.sda .b2 { --dx: -30vw; --dy: 70vh; --rot: -20deg; }
+.sda .b3 { --dx: 34vw; --dy: -90vh; --rot: 0deg; }
+@keyframes float { to { scale: 1.16; } }
 @keyframes drift { to { translate: var(--dx) var(--dy); transform: rotate(var(--rot)) scale(1.18); } }
+html.js-scroll { scroll-behavior: auto; }

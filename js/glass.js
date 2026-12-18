@@ -62,8 +62,9 @@
     if (prev && prev[0] === w && prev[1] === h) return;
     sizes.set(el, [w, h]);
     let id = ids.get(el); if (!id) { id = 'lg' + (uid++); ids.set(el, id); }
+    if (w * h > 260000) { el.style.setProperty('--glass-filter', TONE); return; } // big panels: cheap tone-only glass (refraction over huge areas is what makes scrolling lag)
     build(el, id, w, h);
   };
   const ro = new ResizeObserver((es) => es.forEach((e) => refresh(e.target)));
-  document.querySelectorAll('.glass:not(.core-wrap), .glass-lite, .hero-title, .nav, .btn, .pill, .toast, .burger, .about-skills').forEach((el) => ro.observe(el));
+  document.querySelectorAll('.glass:not(.core-wrap), .glass-lite, .hero-title, .nav, .btn, .pill, .toast, .burger').forEach((el) => ro.observe(el));
 })();

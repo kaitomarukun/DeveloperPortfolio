@@ -96,9 +96,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.4 * st.zoom;
-    const g = ctx.createRadialGradient(cx * dpr, cy * dpr, 0, cx * dpr, cy * dpr, R * dpr * 1.4);
-    g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height); curKey = -1;
+    curKey = -1;
     const half = dot / 2;
     const cyw = Math.cos(st.ry), syw = Math.sin(st.ry), cxw = Math.cos(st.rx), sxw = Math.sin(st.rx);
     const time = t * 0.0014, near = st.mx > -900;

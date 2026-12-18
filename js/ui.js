@@ -6,7 +6,7 @@
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-copy]');
     if (!el || el.tagName === 'A') return;
-    const v = el.dataset.copy;
+    const v = el.dataset.copy; el.classList.add('copied'); setTimeout(() => el.classList.remove('copied'), 1800);
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => say('Copied ' + v), () => say(v));
   });
   const burger = $('.burger');
@@ -29,12 +29,33 @@
     en.target.classList.add('in'); io.unobserve(en.target);
     $$('[data-count]', en.target).concat(en.target.dataset.count ? [en.target] : []).forEach(countUp);
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  const hero = $('.hero');
+  const hero = $('.hero') || { contains: () => false };
   $$('[data-reveal], [data-count]').forEach((el) => { if (!hero.contains(el)) io.observe(el); });
-  if (fine) addEventListener('pointermove', (e) => {
-    const g = e.target.closest && e.target.closest('.glass'); if (!g || g.classList.contains('core-wrap')) return;
-    const r = g.getBoundingClientRect();
-    g.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    g.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-  }, { passive: true });
+  // liquid-glass light: a soft specular spotlight + rim light follow the pointer inside the hovered surface.
+  // The light eases in/out and trails the cursor (lerped on rAF), only the surface under the pointer is touched.
+  if (fine && !reduce) {
+    const lit = new Map(); let hov = null, running = false;
+    const item = (el) => { let s = lit.get(el); if (!s) { s = { x: 0, y: 0, tx: 0, ty: 0, i: 0, ti: 0, fresh: true }; lit.set(el, s); } return s; };
+    const loop = () => {
+      lit.forEach((s, el) => {
+        s.x += (s.tx - s.x) * 0.2; s.y += (s.ty - s.y) * 0.2; s.i += (s.ti - s.i) * 0.1;
+        if (!s.ti && s.i < 0.01) { el.style.removeProperty('--gi'); el.style.removeProperty('--gx'); el.style.removeProperty('--gy'); lit.delete(el); return; }
+        el.style.setProperty('--gx', s.x.toFixed(1) + 'px'); el.style.setProperty('--gy', s.y.toFixed(1) + 'px'); el.style.setProperty('--gi', s.i.toFixed(3));
+      });
+      if (lit.size) requestAnimationFrame(loop); else running = false;
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    const off = () => { if (hov) { const s = lit.get(hov); if (s) s.ti = 0; hov = null; } };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const g = e.target.closest && e.target.closest('.glass:not(.core-wrap), .btn, .nav, .hero-title');
+      if (g !== hov) { off(); hov = g; }
+      if (!g) return kick();
+      const r = g.getBoundingClientRect(), s = item(g);
+      s.tx = e.clientX - r.left; s.ty = e.clientY - r.top; s.ti = 1;
+      if (s.fresh) { s.x = s.tx; s.y = s.ty; s.fresh = false; }
+      kick();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { off(); kick(); });
+  }
 })();

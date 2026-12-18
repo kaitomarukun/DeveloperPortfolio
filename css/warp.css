@@ -1,0 +1,24 @@
+/* Scroll warp (js/warp.js): --v is the smoothed signed scroll velocity (-1..1), --av its magnitude.
+   Scrolling down (v > 0) leans the content and stretches it along the direction of travel; it relaxes back when you stop.
+   Applied to the hero, about and contact sections only. Only transforms are used so backdrop-filter glass keeps working. */
+.warp { --v: 0; --av: 0; }
+.warp .hero .stage,
+.warp #about > .wrap,
+.warp #contact > .wrap { transform-origin: 50% 50%; transform: skewY(calc(var(--v) * -5deg)) scaleY(calc(1 + var(--av) * .08)) scaleX(calc(1 - var(--av) * .03)); }
+/* per-block depth: story cards and stats lag a little more than the headline, so the section bends instead of sliding as one slab */
+.warp #about .story p,
+.warp #about .stats,
+.warp #about .now,
+.warp #contact .ccard { transform: skewY(calc(var(--v) * -2.5deg)) translateY(calc(var(--v) * 10px)); }
+.warp #about .sec-title,
+.warp #contact .sec-title { transform: skewX(calc(var(--v) * 8deg)) scaleY(calc(1 + var(--av) * .12)); transform-origin: 0 50%; }
+.warping .hero .stage,
+.warping #about > .wrap,
+.warping #contact > .wrap,
+.warping #about .story p,
+.warping #contact .ccard { will-change: transform; }
+/* a stuck-in-place about column must not skew against the story column */
+.warp #about .about-side { transform: none; }
+@media (max-width: 1100px) {
+  .warp .hero .stage, .warp #about > .wrap, .warp #contact > .wrap { transform: skewY(calc(var(--v) * -3deg)) scaleY(calc(1 + var(--av) * .05)); }
+}

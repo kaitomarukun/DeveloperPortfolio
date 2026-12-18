@@ -42,6 +42,9 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
   const maxX = () => Math.max(0, (N - 1) * W);
   const cnt = $('#hsCnt'), bar = $('#hsBar');
   const paint = () => {
+    // warp: how far the track still has to travel (signed, in screens, clamped) drives skew / stretch / bend in the CSS
+    const v = Math.max(-1, Math.min(1, (tx - x) / W * (reduce ? 0 : 1.6)));
+    lv.style.setProperty('--v', v.toFixed(4)); lv.style.setProperty('--av', Math.abs(v).toFixed(4));
     track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
     hs.forEach((e, k) => { const o = (k * W - x) / W; e.style.setProperty('--o', o.toFixed(4)); e.style.setProperty('--a', Math.min(1, Math.abs(o)).toFixed(4)); });
     const a = Math.min(N - 1, Math.max(0, Math.round(x / W)));

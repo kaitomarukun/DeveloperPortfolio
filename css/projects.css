@@ -23,7 +23,7 @@ html.hsm, html.hsm body { overflow: hidden; height: 100%; overscroll-behavior: n
 .hs.on .hs-t { background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; }
 a.hs-t:hover, a.hs-t:focus-visible { scale: 1.04; outline: none; }
 .hs-end .hs-t { color: var(--muted); font-size: clamp(2.4rem, 9vw, 8rem); cursor: default; -webkit-text-fill-color: currentColor; background: none; animation: none; }
-.hs-c { margin: 0; color: var(--cc, var(--c, var(--muted))); font: 500 .9rem var(--mono); letter-spacing: .1em; text-transform: uppercase; font-family: var(--cf, var(--mono)); }
+.hs-c { margin: 0; color: var(--cc, var(--c, var(--muted))); font: 600 .9rem var(--mono); letter-spacing: .1em; text-transform: uppercase; font-family: var(--cf, var(--mono)); }
 /* titleColor in config: solid colour instead of the animated gradient */
 .hs[style*="--tc"] .hs-t, .pd[style*="--tc"] .pd-t { background: none; animation: none; -webkit-text-fill-color: currentColor; color: var(--tc); }
 .hs-end .hs-c { color: var(--muted); }
@@ -49,8 +49,8 @@ a.hs-t:hover, a.hs-t:focus-visible { scale: 1.04; outline: none; }
 .pd-h { display: grid; gap: .5rem; margin-bottom: clamp(1.4rem, 4vw, 2.4rem); }
 .pd-h .pn { padding: 0; }
 .pd-t { margin: 0; font-size: clamp(3rem, 10vw, 8rem); font-weight: 600; letter-spacing: -.06em; line-height: .95; background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; padding-bottom: .08em; }
-.pd-c { margin: 0; color: var(--cc, var(--muted)); font: 400 .95rem var(--mono); font-family: var(--cf, var(--mono)); letter-spacing: .04em; }
-.pd-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.pd-c { margin: 0; color: var(--cc, var(--muted)); font: 600 .95rem var(--mono); font-family: var(--cf, var(--mono)); letter-spacing: .04em; }
+.pd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; max-width: 960px; margin-inline: auto; }
 .pd-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; --r: 32px; }
 .pd-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pd-body { padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1.3rem; justify-items: start; --r: 28px; }

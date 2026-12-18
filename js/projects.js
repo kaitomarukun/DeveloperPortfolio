@@ -19,18 +19,17 @@
   const hasMore = items.length > 0;
   const slides = items.map((p, i) => `<section class="hs" data-i="${i}" style="${sty(p)}">
 ${p.image ? `<div class="hs-bg" aria-hidden="true">${pic(p.image)}</div>` : ''}
-<div class="hs-mid"><span class="pn">${n2(i)} / ${n2(items.length - 1)}</span><h2 class="hs-h"><a class="hs-t" href="#${esc(id(p, i))}" draggable="false">${esc(p.title)}</a></h2><p class="hs-c">${esc(p.category || '')}</p></div>
+<div class="hs-mid"><h2 class="hs-h"><a class="hs-t" href="#${esc(id(p, i))}" draggable="false">${esc(p.title)}</a></h2></div>
 </section>`).join('') + (hasMore ? `<section class="hs hs-end" data-i="${items.length}"><div class="hs-mid"><h2 class="hs-h"><span class="hs-t">More soon</span></h2><p class="hs-c">New projects land here</p></div></section>` : '');
-  const ctl = hasMore ? `<div class="hs-ui"><button type="button" class="hs-ar" id="hsPrev" aria-label="Previous project">←</button><span class="hs-cnt" id="hsCnt">01</span><span class="hs-bar"><i id="hsBar"></i></span><span class="hs-hint">Scroll</span><button type="button" class="hs-ar" id="hsNext" aria-label="Next project">→</button></div>` : '';
+  const ctl = hasMore ? `<div class="hs-ui"><button type="button" class="hs-ar" id="hsPrev" aria-label="Previous project">←</button><span class="hs-bar"><i id="hsBar"></i></span><button type="button" class="hs-ar" id="hsNext" aria-label="Next project">→</button></div>` : '';
 
   const details = items.map((p, i) => {
     const prev = items[(i - 1 + items.length) % items.length], next = items[(i + 1) % items.length], pi = (i - 1 + items.length) % items.length, ni = (i + 1) % items.length;
     return `<article class="pd" id="d-${esc(id(p, i))}" data-i="${i}" style="${sty(p)}" hidden>
 <a class="pback" href="#"><span aria-hidden="true">←</span> All projects</a>
-<header class="pd-h"><span class="pn">${n2(i)} / ${n2(items.length - 1)}</span><h1 class="pd-t">${esc(p.title)}</h1><p class="pd-c">${esc(p.category || '')}</p></header>
 <div class="pd-grid">
 ${media(p, 'pd-media glass')}
-<div class="pd-body glass"><p>${esc(p.text || p.summary || '')}</p>${stats(p)}${p.link ? `<a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Visit')} <span class="arr">↗</span></a>` : ''}</div>
+<div class="pd-body glass"><p>${esc(p.text || '')}</p>${stats(p)}${p.link ? `<a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Visit')} <span class="arr">↗</span></a>` : ''}</div>
 </div>
 ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, pi))}"><span aria-hidden="true">←</span> ${esc(prev.title)}</a><a class="btn" href="#${esc(id(next, ni))}">${esc(next.title)} <span class="arr">→</span></a></nav>` : ''}
 </article>`;
@@ -44,7 +43,7 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
   const lv = $('#list'), track = $('#track'), hs = $$('.hs'), N = hs.length;
   let x = 0, tx = 0, W = innerWidth, raf = 0, snapT = 0, active = -1, drag = null, moved = 0;
   const maxX = () => Math.max(0, (N - 1) * W);
-  const cnt = $('#hsCnt'), bar = $('#hsBar');
+  const bar = $('#hsBar');
   const paint = () => {
     // warp: how far the track still has to travel (signed, in screens, clamped) drives skew / stretch / bend in the CSS
     const v = Math.max(-1, Math.min(1, (tx - x) / W * (reduce ? 0 : 1.6)));
@@ -52,7 +51,7 @@ ${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, p
     track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
     hs.forEach((e, k) => { const o = (k * W - x) / W; e.style.setProperty('--o', o.toFixed(4)); e.style.setProperty('--a', Math.min(1, Math.abs(o)).toFixed(4)); });
     const a = Math.min(N - 1, Math.max(0, Math.round(x / W)));
-    if (a !== active) { active = a; hs.forEach((e, k) => e.classList.toggle('on', k === a)); if (cnt) cnt.textContent = n2(a) + (N > 1 ? ' / ' + n2(N - 1) : ''); }
+    if (a !== active) { active = a; hs.forEach((e, k) => e.classList.toggle('on', k === a)); }
     if (bar) bar.style.transform = 'scaleX(' + (N > 1 ? (0.08 + 0.92 * x / maxX()).toFixed(4) : 1) + ')';
   };
   const tick = () => {

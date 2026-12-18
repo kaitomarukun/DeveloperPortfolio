@@ -27,8 +27,15 @@ window.SITE = {
     fontMono: "'JetBrains Mono', ui-monospace, monospace"
   },
   hero: {
-    headline: "Hi, I'm *@kaitomarukun.* I build stuff for the web.",
+    headline: "Hi, I'm *@kaitomarukun.*",
+    // Rotates automatically under the headline. Wrap words in *stars* to highlight them.
     sub: "Turning late-night ideas into things you can see, use, and experience.",
+    rotateMs: 5000,
+    roles: [
+      { line: "I build stuff for the web."},
+      { line: "I do product management."},
+      { line: "I bridge design, code, and users."},
+    ],
     primaryCta: { label: "Take a look", href: "#about" },
     secondaryCta: { label: "Say hello", href: "#contact" },
     profileImage: "assets/verity.webp"
@@ -41,7 +48,7 @@ window.SITE = {
     ],
     stats: [{ value: "3+", label: "Years coding" }, { value: "15+", label: "Projects built" }, { value: "UTC-8", label: "Local timezone" }],
     now: {
-      label: "Currently helping out with",
+      label: "Working on",
       items: [
         { title: "AirNet", subtitle: "a live tracker designated for Flight Master", color: "#2ee6c5", image: "assets/fm.webp", text: "AirNet is Flight Master's aviation tracking platform, featuring real-time aircraft monitoring, interactive radar, ATC tools, and custom aviation charts.", stats: [{ value: "75.3M+", label: "Visits" }], link: "", linkLabel: "Check it out" }
       ]

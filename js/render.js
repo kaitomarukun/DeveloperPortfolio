@@ -16,21 +16,28 @@
   const logo = (k) => `<li><img src="${esc(iconSrc(k.icon, k.color))}" alt="${esc(k.name)}" loading="lazy" onerror="this.parentNode.remove()"><span aria-hidden="true"><i>${esc(k.name)}</i></span></li>`;
   const skills = (cls) => (K.items || []).length ? `<div class="${cls}" aria-label="Skills"><ul class="skills-track">${K.items.map(logo).join('')}</ul><ul class="skills-track" aria-hidden="true">${K.items.map(logo).join('')}</ul></div>` : '';
   $('#nav').innerHTML = `<a class="brand" href="#top"><span>${esc(S.brand || S.name)}</span></a>${skills('skills nav-skills')}<button class="burger glass-lite" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav class="links">${navLinks}<a class="btn-nav" href="#contact" data-sec="contact">Contact</a></nav>`;
-  const headline = (() => {
+  const words = (text, offset = 0) => {
     let hl = false;
-    return String(H.headline || S.name).split(/\s+/).map((w, i) => {
+    return String(text).split(/\s+/).filter(Boolean).map((w, i) => {
       if (w.startsWith('*')) { hl = true; w = w.slice(1); }
       let end = false;
       if (w.endsWith('*')) { end = true; w = w.slice(0, -1); }
-      const out = `<span class="w"><span class="wi${hl ? ' hl' : ''}" style="--i:${i}">${esc(w)}</span></span>`;
+      const out = `<span class="w"><span class="wi${hl ? ' hl' : ''}" style="--i:${i + offset}">${esc(w)}</span></span>`;
       if (end) hl = false;
       return out;
     }).join(' ');
-  })();
+  };
+  const roles = (H.roles || []).filter((r) => r && r.line);
+  const strip = (s) => String(s || '').replace(/\*/g, '');
+  const headline = words(H.headline || S.name) + (roles.length
+    ? `<span class="rot" aria-hidden="true">${roles.map((r, i) => `<span class="rot-p${i ? '' : ' on'}">${words(r.line)}</span>`).join('')}</span>`
+    : '');
+  const subHtml = H.sub ? `<p class="sub">${esc(H.sub)}</p>` : '';
+  const titleLabel = [strip(H.headline), ...roles.slice(0, 1).map((r) => strip(r.line))].filter(Boolean).join(' ');
   const cta = (c, cls) => (c && c.label ? `<a class="btn ${cls}" href="${esc(c.href)}">${esc(c.label)} <span class="arr">→</span></a>` : '');
   let html = `<section class="hero" id="top"><div class="stage">
-<div class="hero-copy"><h1 class="hero-title" aria-label="${esc(String(H.headline || '').replace(/\*/g, ''))}">${headline}</h1>
-<div class="hero-dock glass" data-reveal style="--d:5">${H.sub ? `<p class="sub">${esc(H.sub)}</p>` : ''}<div class="cta">${cta(H.primaryCta, 'primary')}${cta(H.secondaryCta, '')}</div></div>
+<div class="hero-copy"><h1 class="hero-title" aria-label="${esc(titleLabel)}">${headline}</h1>
+<div class="hero-dock glass" data-reveal style="--d:5">${subHtml}<div class="cta">${cta(H.primaryCta, 'primary')}${cta(H.secondaryCta, '')}</div></div>
 </div>
 <div class="core-wrap glass" data-reveal style="--d:3"><canvas id="core" role="img" aria-label="Interactive sphere of particles forming a smiley face"></canvas></div>
 </div></section>`;
@@ -64,4 +71,19 @@ ${C.github ? `<a class="ccard glass" href="${esc(C.github)}" target="_blank" rel
   const F = S.footer || {};
   $('#footer').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(S.name)}${F.text ? ' · ' + esc(F.text) : ''}</span><span class="fl"><button id="toTop">Back to top ↑</button></span>`;
   $('#toTop').onclick = () => scrollTo({ top: 0, behavior: P.reduce ? 'auto' : 'smooth' });
+  // hero role rotator: words slide out, next role's words slide in
+  const lines = [...document.querySelectorAll('.rot-p')];
+  if (lines.length > 1 && !P.reduce) {
+    let cur = 0;
+    const step = () => {
+      if (document.hidden || !P.root.classList.contains('hero-in')) return;
+      const next = (cur + 1) % lines.length;
+      const a = lines[cur], b = lines[next];
+      a.classList.remove('on'); a.classList.add('out');
+      b.classList.remove('out'); b.classList.add('on');
+      setTimeout(() => a.classList.remove('out'), 1300);
+      cur = next;
+    };
+    setInterval(step, Math.max(2000, H.rotateMs || 3600));
+  }
 })();

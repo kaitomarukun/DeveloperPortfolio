@@ -4,7 +4,7 @@
   const C = S.projects || {}, items = (C.items || []).filter((p) => p && p.title);
   P.sections = [];
   // clean URLs: "./" is home, "projects" is this page (no .html)
-  P.renderNav([{ href: './', label: 'Home' }, { href: './#about', label: 'About' }, { href: 'projects', label: 'Projects', current: true }], { href: './#contact', label: 'Contact' });
+  P.renderNav([{ href: './', label: 'Home' }, { href: './#about', label: 'About' }, { href: 'projects', label: 'Projects', current: true }, { href: './#contact', label: 'Contact' }]);
   const id = (p, i) => p.id || 'p' + (i + 1), n2 = (i) => String(i + 1).padStart(2, '0');
   const col = (p) => esc(p.color || T.accent || '#7c5cff');
   const isVid = (u) => /\.(mp4|webm|ogv|mov)(\?|#|$)/i.test(u || '');
@@ -21,17 +21,17 @@
 ${p.image ? `<div class="hs-bg" aria-hidden="true">${pic(p.image)}</div>` : ''}
 <div class="hs-mid"><h2 class="hs-h"><a class="hs-t" href="#${esc(id(p, i))}" draggable="false">${esc(p.title)}</a></h2></div>
 </section>`).join('') + (hasMore ? `<section class="hs hs-end" data-i="${items.length}"><div class="hs-mid"><h2 class="hs-h"><span class="hs-t">More soon</span></h2><p class="hs-c">New projects land here</p></div></section>` : '');
-  const ctl = hasMore ? `<div class="hs-ui"><button type="button" class="hs-ar" id="hsPrev" aria-label="Previous project">←</button><span class="hs-bar"><i id="hsBar"></i></span><button type="button" class="hs-ar" id="hsNext" aria-label="Next project">→</button></div>` : '';
+  const ctl = hasMore ? `<div class="hs-ui"><button type="button" class="hs-ar mac" id="hsPrev" aria-label="Previous project">${P.arrow('l')}</button><span class="hs-bar"><i id="hsBar"></i></span><button type="button" class="hs-ar mac" id="hsNext" aria-label="Next project">${P.arrow('r')}</button></div>` : '';
 
   const details = items.map((p, i) => {
     const prev = items[(i - 1 + items.length) % items.length], next = items[(i + 1) % items.length], pi = (i - 1 + items.length) % items.length, ni = (i + 1) % items.length;
     return `<article class="pd" id="d-${esc(id(p, i))}" data-i="${i}" style="${sty(p)}" hidden>
-<a class="pback" href="#"><span aria-hidden="true">←</span> All projects</a>
+<a class="pback" href="#"><span aria-hidden="true">${P.arrow('l')}</span> All projects</a>
 <div class="pd-grid">
 ${media(p, 'pd-media glass')}
-<div class="pd-body glass"><p>${esc(p.text || '')}</p>${stats(p)}${p.link ? `<a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Visit')} <span class="arr">↗</span></a>` : ''}</div>
+<div class="pd-body glass"><p>${esc(p.text || '')}</p>${stats(p)}${p.link ? `<a class="btn primary mac" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Visit')} <span class="arr">${P.arrow('ne')}</span></a>` : ''}</div>
 </div>
-${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, pi))}"><span aria-hidden="true">←</span> ${esc(prev.title)}</a><a class="btn" href="#${esc(id(next, ni))}">${esc(next.title)} <span class="arr">→</span></a></nav>` : ''}
+${items.length > 1 ? `<nav class="pd-nav"><a class="btn" href="#${esc(id(prev, pi))}"><span class="arr arr-l" aria-hidden="true">${P.arrow('l')}</span> ${esc(prev.title)}</a><a class="btn" href="#${esc(id(next, ni))}">${esc(next.title)} <span class="arr">${P.arrow('r')}</span></a></nav>` : ''}
 </article>`;
   }).join('');
 

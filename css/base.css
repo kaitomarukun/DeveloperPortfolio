@@ -1,6 +1,6 @@
 :root {
   --bg: #040508; --fg: #f4f6fc; --accent: #7c5cff; --accent2: #2ee6c5; --accent3: #ff6b9a;
-  --font: 'Space Grotesk', system-ui, sans-serif; --label: 'Sora', var(--font); --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font: 'Space Grotesk', system-ui, sans-serif; --label: 'Syne', 'Trebuchet MS', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
   --muted: color-mix(in srgb, var(--fg) 74%, transparent); --line: rgb(255 255 255 / .16);
   --ease: cubic-bezier(.22, 1, .36, 1); --pop: cubic-bezier(.34, 1.7, .5, 1); --wrap: 1180px; --pad: clamp(1.25rem, 4vw, 2.5rem);
   --glass-fill: linear-gradient(135deg, rgb(255 255 255 / .16), rgb(255 255 255 / .03)), rgb(10 12 28 / .2);
@@ -23,18 +23,22 @@ section[id] { scroll-margin-top: 5rem; }
 /* animated highlight: gradient sweeps through the text (colours come from theme.gradient in config.js) */
 .grad, .wi.hl { background: var(--grad, linear-gradient(to right, #FFD23F, #FFF4B0, #FFB52E, #FFD23F)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: gradient-move var(--grad-ms, 3s) linear infinite; }
 @keyframes gradient-move { to { background-position: 200% center; } }
-/* site background: warm amber + indigo + wine light pools over a faint dot grid, drifting slowly on its own and with the scroll */
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(120% 90% at 50% -10%, #0e0b16, var(--bg) 70%); }
-.bg::before { content: ""; position: absolute; inset: 0; opacity: .55; background: radial-gradient(rgb(255 255 255 / .2) 1px, transparent 1.5px) 0 0 / 30px 30px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 5%, transparent 78%); mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 5%, transparent 78%); }
-.bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(2 2 6 / .7)); }
-.b { position: absolute; display: block; width: 58vmax; height: 58vmax; border-radius: 50%; will-change: transform; animation: float var(--fd, 22s) ease-in-out infinite alternate; }
-.b1 { --fd: 19s; left: -16vmax; top: -20vmax; background: radial-gradient(circle at 40% 40%, #ffae2b, transparent 66%); opacity: .34; }
-.b2 { --fd: 26s; right: -22vmax; top: 4vh; background: radial-gradient(circle at 45% 45%, #4a56ff, transparent 66%); opacity: .4; }
-.b3 { --fd: 23s; left: 12vw; bottom: -32vmax; background: radial-gradient(circle at 50% 40%, #c2255c, transparent 66%); opacity: .3; }
-.sda .b { animation: drift linear both, float var(--fd, 22s) ease-in-out infinite alternate; animation-timeline: scroll(root), auto; }
-.sda .b1 { --dx: 36vw; --dy: 110vh; --rot: 30deg; }
-.sda .b2 { --dx: -30vw; --dy: 70vh; --rot: -20deg; }
-.sda .b3 { --dx: 34vw; --dy: -90vh; --rot: 0deg; }
-@keyframes float { to { scale: 1.16; } }
-@keyframes drift { to { translate: var(--dx) var(--dy); transform: rotate(var(--rot)) scale(1.18); } }
+/* site background (v4): volumetric light rays fanning down from above, two slow drifting colour orbs, a perspective grid floor that
+   glides toward you, faint stars and film grain. Only transform / opacity are animated, so it stays cheap. */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, #0b0d1c, #04050a 70%); }
+.bg-orb { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; }
+.bg-orb.o1 { left: -25vmax; top: -20vmax; background: radial-gradient(circle, rgb(88 70 255 / .34), transparent 65%); animation: orb-a 34s ease-in-out infinite alternate; }
+.bg-orb.o2 { right: -28vmax; bottom: -30vmax; background: radial-gradient(circle, rgb(255 120 70 / .26), rgb(220 50 120 / .1) 45%, transparent 68%); animation: orb-b 41s ease-in-out infinite alternate; }
+@keyframes orb-a { to { transform: translate(24vmax, 18vmax) scale(1.2); } }
+@keyframes orb-b { to { transform: translate(-22vmax, -16vmax) scale(1.15); } }
+.sda .bg-orb.o1 { animation: orb-a 34s ease-in-out infinite alternate, orb-scroll linear both; animation-timeline: auto, scroll(root); }
+@keyframes orb-scroll { to { translate: 10vw 40vh; } }
+.bg-grid { position: absolute; left: 0; right: 0; bottom: 0; height: 58vh; perspective: 520px; perspective-origin: 50% 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 55%); mask-image: linear-gradient(180deg, transparent, #000 55%); opacity: .5; }
+.bg-grid i { position: absolute; left: -50%; right: -50%; top: 0; height: 200%; transform-origin: 50% 0; transform: rotateX(68deg); background: linear-gradient(rgb(160 150 255 / .5) 1px, transparent 1px) 0 0 / 100% 72px, linear-gradient(90deg, rgb(160 150 255 / .5) 1px, transparent 1px) 0 0 / 72px 100%; animation: grid-glide 5s linear infinite; will-change: transform; }
+@keyframes grid-glide { from { transform: rotateX(68deg) translateY(-72px); } to { transform: rotateX(68deg) translateY(0); } }
+.bg-stars { position: absolute; inset: 0; opacity: .6; background: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 34% 42%, #cfd4ff, transparent), radial-gradient(1px 1px at 90% 48%, #fff, transparent), radial-gradient(1px 1px at 58% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 8% 66%, #cfd4ff, transparent), radial-gradient(1px 1px at 66% 72%, #fff, transparent); background-size: 520px 520px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%); animation: twinkle 6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .25; } to { opacity: .7; } }
+.bg::before { content: ""; position: absolute; inset: 0; z-index: 3; opacity: .09; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px; }
+.bg::after { content: ""; position: absolute; inset: 0; z-index: 4; background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgb(2 2 6 / .7)); }
+@media (prefers-reduced-motion: reduce) { .bg-orb, .bg-grid i, .bg-stars { animation: none !important; } }
 html.js-scroll { scroll-behavior: auto; }

@@ -1,0 +1,16 @@
+/* Page switch (cross-document view transitions): the pages swing past each other like the project slides, in 3D. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }
+::view-transition-group(root) { animation-duration: .75s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-image-pair(root) { isolation: auto; perspective: 1400px; perspective-origin: 50% 50%; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .75s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); animation-fill-mode: both; mix-blend-mode: normal; transform-origin: 50% 50%; }
+::view-transition-group(nav) { animation-duration: 0s; }
+@keyframes pg-out-l { to { transform: translateX(-38%) rotateY(38deg) scale(.9); opacity: 0; } }
+@keyframes pg-in-r { from { transform: translateX(38%) rotateY(-38deg) scale(.9); opacity: 0; } }
+@keyframes pg-out-r { to { transform: translateX(38%) rotateY(-38deg) scale(.9); opacity: 0; } }
+@keyframes pg-in-l { from { transform: translateX(-38%) rotateY(38deg) scale(.9); opacity: 0; } }
+html:not(:active-view-transition-type(back))::view-transition-old(root) { animation-name: pg-out-l; }
+html:not(:active-view-transition-type(back))::view-transition-new(root) { animation-name: pg-in-r; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: pg-out-r; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: pg-in-l; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

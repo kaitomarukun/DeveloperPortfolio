@@ -5,6 +5,7 @@
   let current = 'top';
   const secIO = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
+    if (P.navLock) return; // landing on /#about: don't rewrite the hash before loader.js has scrolled there
     current = en.target.id;
     const want = current === 'top' ? '' : '#' + current;
     if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
@@ -27,18 +28,4 @@
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  // skills carousel: ease to a stop on hover, ease back up on leave (desktop only)
-  const wide = matchMedia('(min-width: 901px) and (hover: hover)');
-  $$('.skills').forEach((el) => {
-    let target = 1, rate = 1, run = false;
-    const step = () => {
-      rate += (target - rate) * 0.09;
-      if (Math.abs(target - rate) < 0.003) rate = target;
-      el.querySelectorAll('.skills-track').forEach((t) => t.getAnimations().forEach((a) => { a.playbackRate = rate; }));
-      if (rate !== target) requestAnimationFrame(step); else run = false;
-    };
-    const go = (t) => { target = wide.matches ? t : 1; if (!run) { run = true; requestAnimationFrame(step); } };
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') go(0); });
-    el.addEventListener('pointerleave', () => go(1));
-  });
 })();

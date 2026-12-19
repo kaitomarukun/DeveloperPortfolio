@@ -28,6 +28,6 @@
     raf = requestAnimationFrame(tick);
   };
   // only runs while the page is moving: no per-frame work when idle
-  const wake = () => { if (!raf) { last = performance.now(); y = scrollY; raf = requestAnimationFrame(tick); } };
+  const wake = () => { if (root.classList.contains('vt')) { y = scrollY; return; } if (!raf) { last = performance.now(); y = scrollY; raf = requestAnimationFrame(tick); } };
   addEventListener('scroll', wake, { passive: true });
 })();

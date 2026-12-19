@@ -1,22 +1,15 @@
-.glass, .glass-lite, .hero-title, .nav::before, .btn, .pill, .toast, .burger { background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid rgb(255 255 255 / .14); box-shadow: var(--glass-edge), var(--glass-drop); }
-/* liquid glass light: --gx/--gy (px) and --gi (0..1) are driven by ui.js, so the light eases in, trails the cursor and fades out */
+.glass, .glass-lite, .nav::before, .btn, .pill, .toast, .burger { background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid rgb(255 255 255 / .14); box-shadow: var(--glass-edge), var(--glass-drop); }
 .glass { position: relative; isolation: isolate; border-radius: var(--r); background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0), rgb(255 236 180 / calc(.28 * var(--gi, 0))), rgb(255 255 255 / calc(.06 * var(--gi, 0))) 48%, transparent 75%), var(--glass-fill); transition: box-shadow .6s var(--ease); }
 .glass:hover { box-shadow: var(--glass-edge), 0 26px 50px -22px rgb(0 0 0 / .62), 0 2px 8px rgb(0 0 0 / .18); }
 .glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2; background: radial-gradient(150px circle at var(--gx, 50%) var(--gy, 0), rgb(255 240 190 / calc(.95 * var(--gi, 0))), transparent 70%), linear-gradient(135deg, rgb(255 255 255 / .8), rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 0) 66%, rgb(255 255 255 / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.btn:not(.primary):not(.sm), .nav::before, .hero-title { background: radial-gradient(160px circle at var(--gx, 50%) var(--gy, 0), rgb(255 236 180 / calc(.3 * var(--gi, 0))), transparent 70%), var(--glass-fill); }
+.btn:not(.primary):not(.sm), .nav::before { background: radial-gradient(160px circle at var(--gx, 50%) var(--gy, 0), rgb(255 236 180 / calc(.3 * var(--gi, 0))), transparent 70%), var(--glass-fill); }
+/* hero panel: the .lg layer is always-on liquid glass behind title + subtitle + buttons; the light follows the pointer (--gx/--gy/--gi from ui.js) */
+.lg { position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0), rgb(255 236 180 / calc(.28 * var(--gi, 0))), rgb(255 255 255 / calc(.06 * var(--gi, 0))) 48%, transparent 75%), var(--glass-fill); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge), var(--glass-drop); }
+.lg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(150px circle at var(--gx, 50%) var(--gy, 0), rgb(255 240 190 / calc(.95 * var(--gi, 0))), transparent 70%), linear-gradient(135deg, rgb(255 255 255 / .8), rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 0) 66%, rgb(255 255 255 / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 /* entrance sheen: a light streak crosses each surface once as it appears (background-position only, no layout/compositing cost) */
-.glass:not(.core-wrap)::after, .hero-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .2) 50%, transparent 62%) 150% 0 / 260% 100% no-repeat; }
+.glass:not(.core-wrap)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .2) 50%, transparent 62%) 150% 0 / 260% 100% no-repeat; }
 @keyframes sheen { to { background-position: -60% 0; } }
-html:not(.sda) .glass.in::after, .hero-in .hero-title::after { animation: sheen 1.5s var(--ease) .25s both; }
-.hero-in .hero-title::after { animation-delay: .9s; }
+html:not(.sda) .glass.in::after { animation: sheen 1.5s var(--ease) .25s both; }
 .sda main > section:not(.hero) .glass:not(.core-wrap)::after { animation: sheen linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-@media (prefers-reduced-motion: reduce) { .glass::after, .hero-title::after { display: none; } }
-.glass > * { position: relative; z-index: 1; }
-#loader { display: none; }
-.js #loader { display: flex; flex-direction: column; justify-content: space-between; position: fixed; inset: 0; z-index: 200; padding: var(--pad); font-family: var(--label); font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-#loaderPaint { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.loader-top { display: flex; justify-content: space-between; color: rgb(255 255 255 / .6); }
-.loader-bar { height: 3px; background: rgb(255 255 255 / .15); overflow: hidden; border-radius: 3px; }
-.loader-bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-html.ready #loader { pointer-events: none; }
-html.ready .loader-top, html.ready .loader-bar { opacity: 0; transition: opacity .35s; }
+@media (prefers-reduced-motion: reduce) { .glass::after { display: none; } }
+.glass > :not(.lg) { position: relative; z-index: 1; }

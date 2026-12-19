@@ -101,8 +101,9 @@
     const cyw = Math.cos(st.ry), syw = Math.sin(st.ry), cxw = Math.cos(st.rx), sxw = Math.sin(st.rx);
     const time = t * 0.0014, near = st.mx > -900;
     for (let i = 0; i < N; i++) {
-      const p = pts[i], e = ease((st.asm - p.dl) / 1.05);
-      const ox = lerp(p.sx, p.x, e), oy = lerp(p.sy, p.y, e), oz = lerp(p.sz, p.z, e);
+      const p = pts[i], e = st.asm - p.dl >= 1.05 ? 1 : ease((st.asm - p.dl) / 1.05);
+      let ox = p.x, oy = p.y, oz = p.z;
+      if (e < 1) { ox = lerp(p.sx, ox, e); oy = lerp(p.sy, oy, e); oz = lerp(p.sz, oz, e); }
       const x = ox * cyw + oz * syw; let z = -ox * syw + oz * cyw; const y = oy * cxw - z * sxw; z = oy * sxw + z * cxw;
       const k = 1 + Math.sin(time + p.ph) * 0.012, persp = 1.8 / (1.8 - z * 0.5);
       let sx = cx + x * R * k * persp, sy = cy + y * R * k * persp, glowUp = 0;

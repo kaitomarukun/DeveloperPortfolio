@@ -12,5 +12,9 @@
     reduce: matchMedia('(prefers-reduced-motion: reduce)').matches,
     fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
     sda: root.classList.contains('sda'),
+    initialHash: location.hash,
+    navLock: !!location.hash,
   };
+  // custom arrow used everywhere on the site (curved head, round caps). dir: r (default), l, u, d, ne
+  P.arrow = (dir = 'r') => '<svg class="ar ar-' + dir + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12h16.2"/><path d="M14.1 5.6c.9 3 3 4.8 6.2 6.4-3.2 1.6-5.3 3.4-6.2 6.4"/></svg>';
 })();

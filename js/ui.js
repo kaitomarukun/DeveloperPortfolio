@@ -31,6 +31,38 @@
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   const hero = $('.hero') || { contains: () => false };
   $$('[data-reveal], [data-count]').forEach((el) => { if (!hero.contains(el)) io.observe(el); });
+  // typewriter cards: each character is a hidden span (js/render.js); they are revealed once the card is mostly on screen
+  const typedEls = $$('.typed');
+  if (reduce) typedEls.forEach((el) => el.classList.add('done'));
+  else if (typedEls.length) {
+    const tio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      tio.unobserve(en.target);
+      const el = en.target, cs = $$('.c', el); let shown = 0, cur = null, t0 = 0;
+      const step = (t) => {
+        t0 = t0 || t;
+        const n = Math.min(cs.length, Math.floor((t - t0) / 16)); // ~60 characters per second
+        if (n > shown) {
+          if (cur) cur.classList.remove('cur');
+          for (; shown < n; shown++) cs[shown].classList.add('t');
+          cur = cs[n - 1]; cur.classList.add('cur');
+        }
+        if (shown < cs.length) requestAnimationFrame(step);
+        else setTimeout(() => { cur && cur.classList.remove('cur'); el.classList.add('done'); }, 900);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.5 });
+    typedEls.forEach((el) => tio.observe(el));
+  }
+
+  // "mac" buttons: a soft glow under the pointer (position only, the squish / gloss is pure CSS)
+  if (fine) addEventListener('pointermove', (e) => {
+    const b = e.target.closest && e.target.closest('.mac');
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); b.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+  }, { passive: true });
+
   // liquid-glass light: a soft specular spotlight + rim light follow the pointer inside the hovered surface.
   // The light eases in/out and trails the cursor (lerped on rAF), only the surface under the pointer is touched.
   if (fine && !reduce) {
@@ -48,7 +80,7 @@
     const off = () => { if (hov) { const s = lit.get(hov); if (s) s.ti = 0; hov = null; } };
     addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      const g = e.target.closest && e.target.closest('.glass:not(.core-wrap), .btn, .nav, .hero-title');
+      const g0 = e.target.closest && e.target.closest('.glass:not(.core-wrap), .btn, .nav'), g = g0 && !g0.closest('.hero') ? g0 : null; // the hero keeps its plain glass: no pointer light
       if (g !== hov) { off(); hov = g; }
       if (!g) return kick();
       const r = g.getBoundingClientRect(), s = item(g);

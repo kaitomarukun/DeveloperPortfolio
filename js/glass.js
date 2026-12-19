@@ -66,5 +66,5 @@
     build(el, id, w, h);
   };
   const ro = new ResizeObserver((es) => es.forEach((e) => refresh(e.target)));
-  document.querySelectorAll('.glass:not(.core-wrap), .glass-lite, .hero-title, .nav, .btn, .pill, .toast, .burger').forEach((el) => ro.observe(el));
+  document.querySelectorAll('.glass:not(.core-wrap), .glass-lite, .hero-copy, .nav, .btn, .pill, .toast, .burger').forEach((el) => ro.observe(el));
 })();

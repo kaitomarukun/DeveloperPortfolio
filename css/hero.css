@@ -101,3 +101,7 @@
 
 @media (max-width: 1100px) { .hero .hero-title { font-size: min(clamp(2.1rem, min(11.5vw, 7svh), 4.6rem), 14cqi); } }
 @media (max-width: 560px) { .hero-copy { border-radius: 28px; padding: 1.1rem; } .cta { grid-template-columns: 1fr 1fr; gap: .5rem; } .cta .btn { padding: .8rem .6rem; font-size: .9rem; } }
+
+/* no rise-up in the hero: everything is simply there while the page fades in (css/base.css .ready) */
+.hero .wi { transform: none; }
+.js .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
